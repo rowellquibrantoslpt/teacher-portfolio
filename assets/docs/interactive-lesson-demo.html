@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Classroom Lesson Demo · Rowell Mendoza Quibrantos, LPT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #1c1a18; --card: #262421; --text: #efe9de; --muted: #aaa398;
+      --line: rgba(239, 233, 222, 0.12); --accent: #9a2f24; --gold: #e7c98a; --ok: #4cc38a;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Figtree", system-ui, sans-serif; background: var(--bg); color: var(--text);
+      min-height: 100vh; display: flex; flex-direction: column; font-variant-numeric: tabular-nums;
+    }
+    .top {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 16px 24px; border-bottom: 1px solid var(--line);
+    }
+    .top a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .top a:hover { color: var(--text); }
+    .pill { font-size: 13px; color: var(--gold); }
+    main { flex: 1; display: grid; place-items: center; padding: 24px; }
+    .deck {
+      width: min(860px, 100%); min-height: 460px; background: var(--card);
+      border: 1px solid var(--line); border-radius: 18px; padding: 40px 44px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .slide { display: none; }
+    .slide.active { display: block; }
+    .kicker { font-size: 13px; color: var(--gold); margin-bottom: 10px; }
+    h1, h2 { font-family: "Fraunces", Georgia, serif; font-weight: 400; line-height: 1.15; margin-bottom: 16px; }
+    h1 { font-size: clamp(32px, 4.5vw, 48px); }
+    h2 { font-size: clamp(24px, 3vw, 34px); }
+    p { color: var(--muted); font-size: 17px; max-width: 60ch; }
+    .vocab { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+    .vcard {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--line); border-radius: 12px; padding: 18px;
+    }
+    .vcard strong { display: block; font-size: 18px; color: var(--text); margin-bottom: 4px; }
+    .vcard span { font-size: 14px; color: var(--muted); }
+    .quiz-q { font-size: 19px; color: var(--text); margin: 12px 0 16px; }
+    .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .opt {
+      text-align: left; padding: 14px 16px; border-radius: 10px; cursor: pointer;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--line); color: var(--text);
+      font: 500 15px/1.3 inherit; transition: background-color 140ms, border-color 140ms;
+    }
+    .opt:hover { border-color: var(--gold); }
+    .opt.right { background: rgba(76, 195, 138, 0.16); border-color: var(--ok); color: #fff; }
+    .opt.wrong { background: rgba(154, 47, 36, 0.25); border-color: var(--accent); }
+    .feedback { margin-top: 14px; font-size: 15px; min-height: 24px; color: var(--gold); }
+    .timer-box { display: flex; align-items: center; gap: 24px; margin-top: 24px; flex-wrap: wrap; }
+    .timer-read { font-family: "Fraunces", Georgia, serif; font-size: 64px; line-height: 1; color: var(--text); }
+    .controls {
+      margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .btn {
+      height: 40px; padding: 0 18px; border-radius: 10px; cursor: pointer;
+      font: 500 14px/1 inherit; border: 1px solid var(--line); background: transparent; color: var(--text);
+    }
+    .btn:hover { background: rgba(255,255,255,0.06); }
+    .btn--primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn--primary:hover { background: #82261d; }
+    @media (max-width: 640px) { .deck { padding: 24px; } .vocab, .opts { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a href="../../index.html#materials">← Back to Portfolio</a>
+    <span class="pill">Interactive HTML Classroom Deck · Built by Rowell Quibrantos, LPT</span>
+  </header>
+
+  <main>
+    <div class="deck">
+      <div>
+        <section class="slide active">
+          <p class="kicker">Slide 1 of 4 · Grade 8 (PE &amp; English)</p>
+          <h1>Badminton &amp; Rhythm Warm-Up</h1>
+          <p>A live example of the custom HTML, CSS and JavaScript classroom decks I build for students — works offline on any school projector or tablet, with built-in quizzes and timers.</p>
+        </section>
+
+        <section class="slide">
+          <p class="kicker">Slide 2 of 4 · Target English Vocabulary (TPR)</p>
+          <h2>Say it and show the action</h2>
+          <p>Students repeat each term aloud while performing the physical cue.</p>
+          <div class="vocab">
+            <div class="vcard"><strong>Ready position</strong><span>Knees bent, racket up, eyes forward</span></div>
+            <div class="vcard"><strong>Forehand serve</strong><span>Handshake grip, smooth underhand swing</span></div>
+            <div class="vcard"><strong>Cooperative rally</strong><span>Keep the shuttle moving back and forth</span></div>
+          </div>
+        </section>
+
+        <section class="slide">
+          <p class="kicker">Slide 3 of 4 · Interactive Class Check</p>
+          <h2>Quick Review Quiz</h2>
+          <p class="quiz-q" id="qText">Which instrument helps keep a steady beat during warm-up drills?</p>
+          <div class="opts" id="qOpts">
+            <button class="opt" data-ok="0">Flute</button>
+            <button class="opt" data-ok="1">Drum</button>
+            <button class="opt" data-ok="0">Violin</button>
+            <button class="opt" data-ok="0">Harp</button>
+          </div>
+          <p class="feedback" id="qFeed"></p>
+        </section>
+
+        <section class="slide">
+          <p class="kicker">Slide 4 of 4 · Classroom Station Timer</p>
+          <h2>Station Rotation Timer</h2>
+          <p>Use this built-in timer to run 3-minute partner drills or group speaking rounds.</p>
+          <div class="timer-box">
+            <div class="timer-read" id="timerDisplay">03:00</div>
+            <div style="display:flex; gap:10px;">
+              <button class="btn btn--primary" id="tStart">Start</button>
+              <button class="btn" id="tReset">Reset</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="prevBtn">← Previous</button>
+        <span id="counter" style="font-size:14px; color:var(--muted);">1 / 4</span>
+        <button class="btn btn--primary" id="nextBtn">Next →</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const slides = [...document.querySelectorAll(".slide")];
+    const counter = document.getElementById("counter");
+    let idx = 0;
+
+    function go(n) {
+      idx = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+      counter.textContent = `${idx + 1} / ${slides.length}`;
+    }
+    document.getElementById("prevBtn").onclick = () => go(idx - 1);
+    document.getElementById("nextBtn").onclick = () => go(idx + 1);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") go(idx + 1);
+      if (e.key === "ArrowLeft") go(idx - 1);
+    });
+
+    // Quiz
+    const feed = document.getElementById("qFeed");
+    document.querySelectorAll(".opt").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll(".opt").forEach((b) => b.classList.remove("right", "wrong"));
+        if (btn.dataset.ok === "1") {
+          btn.classList.add("right");
+          feed.textContent = "Correct — a drum sets a clear, steady beat for movement and chants.";
+        } else {
+          btn.classList.add("wrong");
+          feed.textContent = "Nice try — think of a percussion instrument that keeps the rhythm.";
+        }
+      };
+    });
+
+    // Timer
+    let secs = 180, handle = null;
+    const disp = document.getElementById("timerDisplay");
+    const tStart = document.getElementById("tStart");
+    function drawTimer() {
+      const m = String(Math.floor(secs / 60)).padStart(2, "0");
+      const s = String(secs % 60).padStart(2, "0");
+      disp.textContent = `${m}:${s}`;
+    }
+    tStart.onclick = () => {
+      if (handle) { clearInterval(handle); handle = null; tStart.textContent = "Start"; return; }
+      tStart.textContent = "Pause";
+      handle = setInterval(() => {
+        if (secs > 0) { secs--; drawTimer(); }
+        else { clearInterval(handle); handle = null; tStart.textContent = "Done"; }
+      }, 1000);
+    };
+    document.getElementById("tReset").onclick = () => {
+      clearInterval(handle); handle = null; secs = 180; tStart.textContent = "Start"; drawTimer();
+    };
+  </script>
+</body>
+</html>

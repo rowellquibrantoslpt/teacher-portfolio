@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rowell Mendoza Quibrantos, LPT · Educator &amp; Web Builder</title>
+  <meta name="description" content="Portfolio of Rowell Mendoza Quibrantos, LPT — Licensed Professional Teacher with 6+ years of experience in MAPEH, ESL, coaching, and interactive classroom web tools." />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Uniform line icons (1.5 stroke) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ===== NAVIGATION ===== -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#home" class="nav__brand">Rowell Quibrantos</a>
+      <nav class="nav__links" id="navLinks" aria-label="Main navigation">
+        <a href="#credentials">Credentials</a>
+        <a href="#experience">Experience</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#materials">Materials</a>
+        <a href="#contact">Contact</a>
+        <a href="assets/docs/Rowell-Quibrantos-CV.pdf" class="btn btn--primary btn--sm" download>Download CV</a>
+      </nav>
+      <button class="nav__toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <h1 class="hero__name">Rowell Mendoza Quibrantos, <span class="accent">LPT</span></h1>
+          <p class="hero__role">Licensed Professional Teacher · MAPEH (Music, Arts, PE &amp; Health) · ESL Educator</p>
+          <p class="hero__bio">
+            Educator with over 6 years of experience teaching Elementary, High School, and College learners using English as the primary medium of instruction.
+            I combine structured movement, music and performance, and custom web-based classroom tools so every student learns with confidence.
+          </p>
+          <div class="hero__actions">
+            <a href="assets/docs/Rowell-Quibrantos-CV.pdf" class="btn btn--primary" download>
+              <svg class="icon"><use href="#i-download"/></svg>Download CV (PDF)
+            </a>
+            <a href="#contact" class="btn btn--secondary">Contact me</a>
+          </div>
+        </div>
+
+        <figure class="hero__portrait">
+          <div class="hero__frame">
+            <img src="assets/img/portrait.jpg" alt="Portrait of Rowell Mendoza Quibrantos, LPT" width="400" height="500" fetchpriority="high" />
+          </div>
+          <figcaption class="hero__cap">
+            <span>Nueva Ecija, Philippines</span>
+            <span class="mono">Open to relocate</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="container">
+        <dl class="specs">
+          <div><dt>Teaching experience</dt><dd>6+ years</dd></div>
+          <div><dt>Professional license</dt><dd>PRC LPT · Active</dd></div>
+          <div><dt>Graduate studies</dt><dd>MA in Physical Education</dd></div>
+          <div><dt>Medium of instruction</dt><dd>English (EMI)</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===== 01 CREDENTIALS ===== -->
+    <section class="section" id="credentials">
+      <div class="container rail">
+        <header class="rail__head">
+          <span class="index">01</span>
+          <h2>Credentials</h2>
+          <p>Degrees, license, and core specializations</p>
+        </header>
+
+        <div class="rail__body">
+          <div class="creds">
+            <article class="card card--lead">
+              <p class="card__label">License</p>
+              <h3>PRC Licensed Professional Teacher</h3>
+              <p class="card__main">Professional Regulation Commission, Philippines</p>
+              <p class="card__sub mono">Active · Valid until Nov 26, 2029</p>
+            </article>
+            <article class="card">
+              <p class="card__label">Undergraduate</p>
+              <h3>Bachelor of Secondary Education</h3>
+              <p class="card__main">Major in Music, Arts, PE &amp; Health (MAPEH)</p>
+              <p class="card__sub mono">Central Luzon State University · 2014–2018</p>
+            </article>
+            <article class="card">
+              <p class="card__label">Graduate</p>
+              <h3>Master of Arts in Physical Education</h3>
+              <p class="card__main">Completed academic units, thesis pending</p>
+              <p class="card__sub mono">PHINMA – Araullo University · 2023–2025</p>
+            </article>
+            <article class="card">
+              <p class="card__label">Language</p>
+              <h3>English as Medium of Instruction</h3>
+              <p class="card__main">Elementary, High School, and College classes</p>
+              <p class="card__sub mono">6+ years continuous EMI teaching</p>
+            </article>
+          </div>
+
+          <div class="spec-block">
+            <h3>Core specializations</h3>
+            <ul class="list">
+              <li>Curriculum development, classroom management, and performance-based assessment</li>
+              <li>Sports coaching and training: badminton, basketball, and volleyball</li>
+              <li>Music and performance: percussionist, drum and lyre instructor, choir conductor, and dance choreographer</li>
+              <li>Educational technology: Google Workspace for Education, Google Apps Script automation, HTML, CSS, and JavaScript</li>
+            </ul>
+          </div>
+
+          <p class="privacy-note">
+            <svg class="icon"><use href="#i-lock"/></svg>
+            Official documents and verified credentials are available upon request.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 02 EXPERIENCE ===== -->
+    <section class="section" id="experience">
+      <div class="container rail">
+        <header class="rail__head">
+          <span class="index">02</span>
+          <h2>Experience</h2>
+          <p>Public, private, Montessori, and university teaching</p>
+        </header>
+
+        <div class="rail__body">
+          <ol class="timeline">
+            <li class="timeline__item">
+              <span class="timeline__year mono">Jun 2026 – Present</span>
+              <div class="timeline__content">
+                <h3>Municipal Local School Board (MLSB) Teacher</h3>
+                <p class="timeline__school">Talavera National High School · Nueva Ecija, Philippines</p>
+                <p class="timeline__meta">High School · MAPEH (Music, Arts, PE &amp; Health)</p>
+                <ul class="list">
+                  <li>Teaches Music, Arts, Physical Education, and Health to public high school learners.</li>
+                  <li>Facilitates active classroom instruction, performance-based tasks, school concerts, and student scouting activities.</li>
+                </ul>
+              </div>
+            </li>
+            <li class="timeline__item">
+              <span class="timeline__year mono">Jul 2021 – Apr 2026</span>
+              <div class="timeline__content">
+                <h3>PE Teacher / Instructor</h3>
+                <p class="timeline__school">PHINMA – Araullo University · Philippines</p>
+                <p class="timeline__meta">College · Physical Education, Fitness, and Sports</p>
+                <ul class="list">
+                  <li>Taught university PE courses focusing on fitness, sports skills, and conditioning.</li>
+                  <li>Designed lesson plans, instructional materials, and performance-based assessments.</li>
+                  <li>Conducted practical exams and live demonstrations to evaluate student performance.</li>
+                </ul>
+              </div>
+            </li>
+            <li class="timeline__item">
+              <span class="timeline__year mono">Nov 2020 – Apr 2021</span>
+              <div class="timeline__content">
+                <h3>Elementary School Teacher</h3>
+                <p class="timeline__school">Mt. Carmel Montessori Center · Philippines</p>
+                <p class="timeline__meta">Elementary · MAPEH</p>
+                <ul class="list">
+                  <li>Taught MAPEH to elementary learners using English as the primary medium of instruction.</li>
+                  <li>Adapted lessons to the Montessori method with student-centered, hands-on activities.</li>
+                </ul>
+              </div>
+            </li>
+            <li class="timeline__item">
+              <span class="timeline__year mono">Jun 2018 – Mar 2020</span>
+              <div class="timeline__content">
+                <h3>Junior High / Senior High School Teacher</h3>
+                <p class="timeline__school">St. John Academy · Philippines</p>
+                <p class="timeline__meta">Grades 7–12 · MAPEH</p>
+                <ul class="list">
+                  <li>Taught MAPEH to secondary students and managed classroom instruction and school activities.</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+
+          <div class="edtech">
+            <div class="edtech__copy">
+              <p class="card__label">EdTech &amp; Web Development</p>
+              <h3>I build custom web pages and interactive classroom tools</h3>
+              <p>
+                Alongside teaching, I build static websites, interactive lesson decks, review quizzes, classroom timers, and Google Apps Script automations — including this portfolio.
+              </p>
+            </div>
+            <ul class="stack mono">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript</li>
+              <li>Google Apps Script</li>
+              <li>Google Workspace</li>
+              <li>GitHub Pages</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 03 GALLERY CAROUSEL ===== -->
+    <section class="section" id="gallery">
+      <div class="container rail">
+        <header class="rail__head">
+          <span class="index">03</span>
+          <h2>Classroom gallery</h2>
+          <p>Teaching, events, choir, scouting, and school production</p>
+          <div class="carousel__controls">
+            <button class="icon-btn" id="carPrev" type="button" aria-label="Previous photo">
+              <svg class="icon"><use href="#i-prev"/></svg>
+            </button>
+            <span class="carousel__count mono" id="carCount">01 / 13</span>
+            <button class="icon-btn" id="carNext" type="button" aria-label="Next photo">
+              <svg class="icon"><use href="#i-next"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="rail__body">
+          <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Classroom photos">
+            <div class="carousel__viewport">
+              <div class="carousel__track" id="carTrack">
+                <figure class="carousel__slide" data-index="0">
+                  <img src="assets/img/gallery/photo-1.jpg" alt="Celebrating class achievement with junior high students" />
+                  <figcaption><span>Celebrating class achievement with junior high students</span><span class="zoom-hint"><svg class="icon"><use href="#i-expand"/></svg>Full size</span></figcaption>
+                </figure>
+                <figure class="carousel__slide" data-index="1">
+                  <img src="assets/img/gallery/photo-2.jpg" alt="College Achievement Day and student recognition" loading="lazy" />
+                  <figcaption><span>College Achievement Day and student recognition</span><span class="zoom-hint"><svg class="icon"><use href="#i-expand"/></svg>Full size</span></figcaption>
+                </figure>
+                <figure class="carousel__slide" data-index="2">
+                  <img src="assets/img/gallery/photo-3.jpg" alt="Facilitating and monitoring college assessments" loading="lazy" />
+                  <figcaption><span>Facilitating and monitoring college assessments</span><span class="zoom-hint"><svg class="icon"><use href="#i-expand"/></svg>Full size</span></figcaption>
+                </figure>
+                <figure class="carousel__slide" data-index="3">
+                  <img src="assets/img/gallery/photo-4.jpg" alt="Music, performance and student activities on stage" loading="lazy" />
+                  <figcaption><span>Music, performance and student activities on stage</span><span class="zoom-hint"><svg class="icon"><use href="#i-expand"/></svg>Full size</span></figcaption>
+                </figure>
+                <figure class="carousel__slide" data-index="4">
+                  <img src="assets/img/gallery/photo-5.jpg" alt="Guiding collaborative group work in the classroom" loading="lazy" />
+                  <figcaption><span>Guiding collaborative group work in the classroom</span><span class="zoom-hint"><svg class="icon"><use href="#i-expand"/></svg>Full size</span></figcaption>
+                </figure>
+                <figure class="carousel__slide" data-index="5">
+                  <img src="assets/img/gallery/photo-6.jpg" alt="Building strong rapport with university students" loading="lazy" />
+                  <figcaption><span>Building strong rapport with university students</span><span class="zoom-hint"><svg class="icon"><use href="#i-expand"/></svg>Full size</span></figcaption>
+                </figure>
+                <figure class="carousel__slide" data-index="6">
+                  <img src="assets/img/gallery/photo-7.jpg" alt="Classroom mentorship and student engagement" loading="lazy" />
+                  <figcaption><span>Classroom mentorship and student engagement</span><span class="zoom-hint"><svg class="icon"><use href="#i-expand"/></svg>Full size</span></figcaption>
+                </figure>
+                <figure class="carousel__slide" data-index="7">
+                  <img src="assets/img/gallery/photo-8.jpg" alt="Collaborating with fellow faculty members" loading="lazy" />
+                  <figcaption><span>Collaborating with fellow faculty members</span><span class="zoom-hint"><svg class="icon"><use href="#i-expand"/></svg>Full size</span></figcaption>
+                </figure>
+                <figure class="carousel__slide" data-index="8">
+                  <img src="assets/img/gallery/photo-9.jpg" alt="Choral conducting and student choir performance" loading="lazy" />
+                  <figcaption><span>Choral conducting and student choir performance</span><span class="zoom-hint"><svg class="icon"><use href="#i-expand"/></svg>Full size</span></figcaption>
+                </figure>
+                <figure class="carousel__slide" data-index="9">
+                  <img src="assets/img/gallery/photo-10.jpg" alt="Leading student scouting and outdoor leadership activities" loading="lazy" />
+                  <figcaption><span>Leading student scouting and outdoor leadership activities</span><span class="zoom-hint"><svg class="icon"><use href="#i-expand"/></svg>Full size</span></figcaption>
+                </figure>
+                <figure class="carousel__slide" data-index="10">
+                  <img src="assets/img/gallery/photo-11.jpg" alt="Talavera National High School concert production" loading="lazy" />
+                  <figcaption><span>Talavera National High School concert production</span><span class="zoom-hint"><svg class="icon"><use href="#i-expand"/></svg>Full size</span></figcaption>
+                </figure>
+                <figure class="carousel__slide" data-index="11">
+                  <img src="assets/img/gallery/photo-12.jpg" alt="Managing stage lighting, audio-visuals, and live event tech" loading="lazy" />
+                  <figcaption><span>Managing stage lighting, audio-visuals, and live event tech</span><span class="zoom-hint"><svg class="icon"><use href="#i-expand"/></svg>Full size</span></figcaption>
+                </figure>
+                <figure class="carousel__slide" data-index="12">
+                  <img src="assets/img/gallery/photo-13.jpg" alt="Facilitating classroom assessments at Talavera National High School" loading="lazy" />
+                  <figcaption><span>Facilitating classroom assessments at Talavera National High School</span><span class="zoom-hint"><svg class="icon"><use href="#i-expand"/></svg>Full size</span></figcaption>
+                </figure>
+              </div>
+              <div class="carousel__progress" aria-hidden="true"><span id="carBar"></span></div>
+            </div>
+            <div class="carousel__thumbs" id="carThumbs" aria-label="Photo thumbnails"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 04 MATERIALS ===== -->
+    <section class="section" id="materials">
+      <div class="container rail">
+        <header class="rail__head">
+          <span class="index">04</span>
+          <h2>Sample materials</h2>
+          <p>Lesson plans and an interactive web deck</p>
+        </header>
+
+        <div class="rail__body">
+          <div class="docs">
+            <a href="assets/docs/lesson-plan-pe.html" target="_blank" rel="noopener" class="doc-row">
+              <div class="doc-row__info">
+                <span class="doc-row__tag mono">Grade 8 · PE</span>
+                <h3>Badminton footwork and cooperative rally games</h3>
+                <p>50-minute active PE lesson plan with warm-up drills, visual cues, and a 4-level rubric.</p>
+              </div>
+              <span class="doc-row__cta">Preview / Print PDF <svg class="icon"><use href="#i-arrow"/></svg></span>
+            </a>
+            <a href="assets/docs/lesson-plan-esl.html" target="_blank" rel="noopener" class="doc-row">
+              <div class="doc-row__info">
+                <span class="doc-row__tag mono">Grades 5–6 · ESL</span>
+                <h3>Everyday English through rhythm and songs</h3>
+                <p>50-minute communicative ESL lesson using PPP, TPR gestures, rhythm chants, and partner mingle.</p>
+              </div>
+              <span class="doc-row__cta">Preview / Print PDF <svg class="icon"><use href="#i-arrow"/></svg></span>
+            </a>
+            <a href="assets/docs/interactive-lesson-demo.html" target="_blank" rel="noopener" class="doc-row">
+              <div class="doc-row__info">
+                <span class="doc-row__tag mono">HTML · CSS · JS</span>
+                <h3>Interactive classroom lesson deck</h3>
+                <p>Live offline-ready presentation with vocabulary cards, review quiz, and a 3-minute station timer.</p>
+              </div>
+              <span class="doc-row__cta">Open live demo <svg class="icon"><use href="#i-arrow"/></svg></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 05 CONTACT ===== -->
+    <section class="section" id="contact">
+      <div class="container rail">
+        <header class="rail__head">
+          <span class="index">05</span>
+          <h2>Contact</h2>
+          <p>Open for interviews and teaching roles</p>
+        </header>
+
+        <div class="rail__body">
+          <div class="contact-list">
+            <a class="contact-row" href="mailto:rowellquibrantoslpt@gmail.com">
+              <svg class="icon"><use href="#i-mail"/></svg>
+              <div>
+                <span class="contact-row__label">Email</span>
+                <strong>rowellquibrantoslpt@gmail.com</strong>
+              </div>
+              <svg class="icon contact-row__go"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="contact-row" href="https://wa.me/639773558103" target="_blank" rel="noopener">
+              <svg class="icon"><use href="#i-chat"/></svg>
+              <div>
+                <span class="contact-row__label">WhatsApp / Phone</span>
+                <strong>+63 977 355 8103</strong>
+              </div>
+              <svg class="icon contact-row__go"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+          <div class="contact-cta">
+            <a class="btn btn--primary" href="assets/docs/Rowell-Quibrantos-CV.pdf" download>
+              <svg class="icon"><use href="#i-download"/></svg>Download CV (PDF)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© Rowell Mendoza Quibrantos 2026</p>
+    </div>
+  </footer>
+
+  <!-- ===== LIGHTBOX ===== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+    <button class="lightbox__btn lightbox__close" id="lbClose" type="button" aria-label="Close">
+      <svg class="icon"><use href="#i-close"/></svg>
+    </button>
+    <button class="lightbox__btn lightbox__nav lightbox__nav--prev" id="lbPrev" type="button" aria-label="Previous image">
+      <svg class="icon"><use href="#i-prev"/></svg>
+    </button>
+    <figure class="lightbox__figure">
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+    <button class="lightbox__btn lightbox__nav lightbox__nav--next" id="lbNext" type="button" aria-label="Next image">
+      <svg class="icon"><use href="#i-next"/></svg>
+    </button>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
