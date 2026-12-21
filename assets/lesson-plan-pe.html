@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ILAW 4-Session DLL · PE and Health 7 (Ba-Ingles) · Rowell M. Quibrantos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0e0e10; --surface: #141417; --raised: #1c1c22;
+      --text: #f2efe9; --text-2: #a6a29a; --muted: #76726b;
+      --line: rgba(242, 239, 233, 0.09); --line-strong: rgba(242, 239, 233, 0.18);
+      --accent: #c8a45d; --ok: #4cc38a;
+      --serif: "Fraunces", Georgia, serif; --sans: "Inter", system-ui, sans-serif; --mono: "JetBrains Mono", monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.6; font-size: 14px; padding-bottom: 64px; font-variant-numeric: tabular-nums; }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+    .mono { font-family: var(--mono); }
+
+    /* Top bar */
+    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(14,14,16,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .topbar__inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 8px; font: 500 13px/1 var(--sans); text-decoration: none; cursor: pointer; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text); }
+    .btn:hover { background: var(--raised); }
+    .btn--primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .btn--primary:hover { background: #fff; }
+
+    /* Header */
+    .doc-head { padding: 36px 0 24px; border-bottom: 1px solid var(--line); }
+    .kicker { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 8px; }
+    h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.12; margin-bottom: 10px; }
+    .sub { color: var(--text-2); max-width: 72ch; }
+
+    .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 24px; }
+    .meta div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+    .meta span { display: block; font-size: 11px; color: var(--muted); font-family: var(--mono); margin-bottom: 4px; }
+    .meta strong { font-size: 13px; font-weight: 500; color: var(--text); }
+
+    .standards { margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 8px; }
+    .standards p { font-size: 13px; color: var(--text-2); }
+    .standards strong { color: var(--accent); font-weight: 500; }
+
+    /* Interactive Controls */
+    .controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab {
+      height: 36px; padding: 0 14px; border-radius: 8px; cursor: pointer;
+      font: 500 13px/1 var(--sans); background: var(--surface); color: var(--text-2);
+      border: 1px solid var(--line); transition: background-color 140ms, color 140ms, border-color 140ms;
+    }
+    .tab:hover { color: var(--text); border-color: var(--line-strong); }
+    .tab.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+    .timer-pill { display: inline-flex; align-items: center; gap: 10px; padding: 6px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line-strong); }
+    .timer-pill strong { font-family: var(--mono); font-size: 14px; color: var(--accent); min-width: 48px; }
+    .timer-pill button { height: 26px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--raised); color: var(--text); font-size: 12px; cursor: pointer; }
+
+    /* ILAW Pillars */
+    .pillars { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px; }
+    .pillar-btn { height: 30px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: 500 12px/1 var(--mono); cursor: pointer; }
+    .pillar-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(200,164,93,.08); }
+
+    /* Session Panel */
+    .session-view { display: grid; gap: 20px; }
+    .session-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+    .session-card__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .session-card__head h2 { font-family: var(--serif); font-weight: 400; font-size: 24px; }
+    .session-badge { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+
+    .ilaw-block { padding: 18px 0; border-top: 1px solid var(--line); }
+    .ilaw-block:first-of-type { padding-top: 0; border-top: 0; }
+    .ilaw-block[hidden] { display: none; }
+    .ilaw-label { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 12px; }
+    .ilaw-label span { color: var(--muted); }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .box { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+    .box h4 { font-size: 13px; font-weight: 600; margin-bottom: 8px; color: var(--text); }
+    .list { list-style: none; display: grid; gap: 6px; }
+    .list li { position: relative; padding-left: 14px; color: var(--text-2); font-size: 13.5px; }
+    .list li::before { content: ""; position: absolute; left: 0; top: 9px; width: 5px; height: 1px; background: var(--accent); }
+    .list strong { color: var(--text); font-weight: 500; }
+
+    /* Interactive Student Activity Cards */
+    .activities { display: grid; gap: 10px; }
+    .act { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .act summary {
+      list-style: none; cursor: pointer; padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .act summary::-webkit-details-marker { display: none; }
+    .act__title { font-weight: 500; color: var(--text); display: flex; align-items: center; gap: 10px; }
+    .act__tags { display: flex; gap: 8px; align-items: center; }
+    .tag { font-family: var(--mono); font-size: 11px; padding: 3px 8px; border-radius: 5px; background: var(--raised); color: var(--text-2); border: 1px solid var(--line); }
+    .tag--gold { color: var(--accent); border-color: rgba(200,164,93,.35); }
+    .act__body { padding: 0 16px 16px; border-top: 1px solid var(--line); padding-top: 12px; color: var(--text-2); font-size: 13.5px; display: grid; gap: 8px; }
+    .act__timer { justify-self: start; height: 28px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--accent); font: 500 12px/1 var(--mono); cursor: pointer; }
+    .act__timer:hover { background: var(--raised); }
+
+    /* Interactive Self-Check Rubric */
+    .rubric { display: grid; gap: 8px; margin-top: 12px; }
+    .check-row {
+      display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 8px; cursor: pointer;
+    }
+    .check-row input { accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
+    .check-row.done { border-color: rgba(76,195,138,.4); color: var(--text); }
+    .score-line { margin-top: 10px; font-family: var(--mono); font-size: 12px; color: var(--ok); }
+
+    /* 4-Session Matrix Grid View */
+    .matrix { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .matrix__col { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 12px; align-content: start; }
+    .matrix__col h3 { font-family: var(--serif); font-weight: 400; font-size: 18px; }
+    .matrix__item { border-top: 1px solid var(--line); padding-top: 10px; font-size: 12.5px; color: var(--text-2); }
+    .matrix__item strong { display: block; font-family: var(--mono); font-size: 11px; color: var(--accent); margin-bottom: 4px; }
+
+    .foot { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); }
+
+    @media (max-width: 900px) { .meta, .matrix { grid-template-columns: repeat(2, 1fr); } .two-col { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .meta, .matrix { grid-template-columns: 1fr; } .session-card { padding: 18px; } }
+    @media print {
+      body { background: #fff; color: #111; }
+      .topbar, .controls, .pillars, .act__timer { display: none !important; }
+      .session-card, .meta div, .standards, .box, .act, .matrix__col { background: #fff; border-color: #ccc; color: #111; }
+      .sub, .list li, .act__body, .standards p, .matrix__item { color: #333; }
+      .kicker, .ilaw-label, .session-badge, .standards strong, .matrix__item strong { color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap topbar__inner">
+      <a href="../../index.html#materials" class="btn">← Back to Portfolio</a>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn--primary" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <header class="doc-head">
+      <p class="kicker">ILAW 4-Session Daily Lesson Plan · Student-Centered Edition · Talavera National High School</p>
+      <h1>Ba-Ingles: Philippine Folk Dance &amp; Movement Lab</h1>
+      <p class="sub">Interactive 4-session ILAW DLL designed around 100% student-centered discovery, station rotations, peer coaching, and learner-led performance rubrics.</p>
+
+      <div class="meta">
+        <div><span>Learning Area</span><strong>PE and Health 7</strong></div>
+        <div><span>Teacher</span><strong>Rowell M. Quibrantos, LPT</strong></div>
+        <div><span>Grade &amp; Sections</span><strong>7 – Tenacity · MH Del Pilar · Purity</strong></div>
+        <div><span>Duration &amp; Format</span><strong>4 Sessions · ILAW Format</strong></div>
+      </div>
+
+      <div class="standards">
+        <p><strong>Learning Competency:</strong> Perform the basic steps and movement patterns of a Philippine folk dance (Ba-Ingles) with proper form, rhythm, and cooperation.</p>
+        <p><strong>Content Standard:</strong> Learners demonstrate understanding of the cultural background, basic steps, and movement patterns of Philippine folk dance in promoting fitness and cultural appreciation.</p>
+        <p><strong>Performance Standard:</strong> Learners collaboratively perform Ba-Ingles with accurate steps, rhythm, teamwork, and respect for its Ilocano heritage.</p>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="tabs" id="sessionTabs" role="tablist" aria-label="Choose session">
+        <button class="tab active" data-view="0">Session 1 · Discover</button>
+        <button class="tab" data-view="1">Session 2 · Skill Stations</button>
+        <button class="tab" data-view="2">Session 3 · Peer Lab</button>
+        <button class="tab" data-view="3">Session 4 · Showcase</button>
+        <button class="tab" data-view="all">Full 4-Session ILAW Grid</button>
+      </div>
+      <div class="timer-pill" aria-label="Classroom activity timer">
+        <span class="mono" style="font-size:11px;color:var(--muted)">ACTIVITY TIMER</span>
+        <strong id="tDisplay">05:00</strong>
+        <button id="tToggle" type="button">Start</button>
+        <button id="tReset" type="button">Reset</button>
+      </div>
+    </div>
+
+    <div class="pillars" id="pillarFilter" aria-label="Filter ILAW sections">
+      <button class="pillar-btn active" data-p="all">All ILAW Pillars</button>
+      <button class="pillar-btn" data-p="intentions">I · Intentions.</button>
+      <button class="pillar-btn" data-p="experience">L · Learning Experience.</button>
+      <button class="pillar-btn" data-p="assessment">A · Assessment.</button>
+      <button class="pillar-btn" data-p="ways">W · Ways Forward.</button>
+    </div>
+
+    <div id="stage"></div>
+
+    <footer class="foot">
+      <span>Prepared by: Rowell M. Quibrantos, MLSB Teacher · Talavera National High School</span>
+      <span class="mono">References: MATATAG Lesson Exemplar · Learning Activity Sheet</span>
+    </footer>
+  </main>
+
+  <script>
+    const SESSIONS = [
+      {
+        num: "Session 1",
+        title: "Cultural Discovery & Rhythm Warm-Up",
+        objectives: [
+          "<strong>Cognitive:</strong> Explore and explain the Ilocano origin, history, attire, and rhythm of Ba-Ingles through group inquiry.",
+          "<strong>Affective:</strong> Express curiosity and respect for Ilocano folk dance heritage during peer discussions.",
+          "<strong>Psychomotor:</strong> Perform student-led warm-ups and try the saludo and step-point in 2/4 time."
+        ],
+        context: [
+          "Learners have seen folk dances in school programs but may not know the Cabugao, Ilocos Sur origin of Ba-Ingles.",
+          "<strong>Support:</strong> Visual clue cards, short clip replay, and pair-first sharing lower shyness."
+        ],
+        activities: [
+          { name: "Activity 1 · Mystery Dance Detective", mins: 8, mode: "Pairs", desc: "Students watch a 60-second muted clip of Ba-Ingles and jot 3 observations (music feel, attire, movement) on sticky notes, then share with a seatmate to guess where the name 'Ba-Ingles' comes from." },
+          { name: "Activity 2 · Cultural Jigsaw Corners", mins: 14, mode: "Small Groups (4)", desc: "Each group visits 4 posted clue stations (Origin: Cabugao, Ilocos Sur · English Trade Influence · Peasant Attire · 2/4 Count) and fills in their Group Discovery Sheet, then teaches 1 fact to the class." },
+          { name: "Activity 3 · Student-Led Warm-Up Circle", mins: 10, mode: "Whole Class", desc: "Four student volunteers each lead one 8-count joint warm-up (neck, shoulders, arms, legs) while the class counts 'one, two' aloud to feel the 2/4 measure." },
+          { name: "Activity 4 · Saludo & Step-Point Try-Out", mins: 12, mode: "Pairs", desc: "Using step-diagram cards, pairs decode and practice the saludo (bow) and step-point at their own pace before syncing together with music." }
+        ],
+        assessment: [
+          "Pairs complete a 3-2-1 Exit Card (3 facts learned, 2 steps tried, 1 question).",
+          "<strong>Accommodation:</strong> Learners may draw step arrows or demonstrate physically instead of writing sentences."
+        ],
+        checks: [
+          "Students identified the Ilocano origin and meaning of Ba-Ingles",
+          "Every group rotated through all 4 cultural clue stations",
+          "Learners executed the saludo and step-point on a steady 1-2 count"
+        ],
+        ways: [
+          "<strong>Integration:</strong> Araling Panlipunan (trade & Ilocano heritage) · GMRC (cultural respect).",
+          "<strong>Extended Task:</strong> Ask a family member about a folk dance they know and share 1 story next session."
+        ]
+      },
+      {
+        num: "Session 2",
+        title: "Basic Steps Station Rotation Lab",
+        objectives: [
+          "<strong>Cognitive:</strong> Differentiate the 5 basic steps (saludo, step-point, brush, close step, pivot turn) using step cards.",
+          "<strong>Affective:</strong> Demonstrate discipline, patience, and encouragement while rotating across stations.",
+          "<strong>Psychomotor:</strong> Execute all 5 basic steps in partner formation with steady rhythm."
+        ],
+        context: [
+          "Learners follow visual demos well but vary in coordination and tempo comfort.",
+          "<strong>Support:</strong> Slow-count practice tracks and line formations before pairing up."
+        ],
+        activities: [
+          { name: "Activity 1 · Rhythm Clap Relay", mins: 7, mode: "Teams", desc: "Standing in lines, students pass a 2/4 clap-and-march pattern down the row, building steady beat awareness as a dynamic warm-up." },
+          { name: "Activity 2 · 5-Station Step Circuit", mins: 20, mode: "Stations (4 min each)", desc: "Groups rotate through 5 floor stations with illustrated step cards: (1) Saludo, (2) Step-Point, (3) Brush, (4) Close Step, (5) Pivot Turn. Students coach each other using a 3-point form checklist." },
+          { name: "Activity 3 · Mirror-Partner Challenge", mins: 12, mode: "Pairs", desc: "Partners stand 6 feet apart in proper Ba-Ingles formation (girl on partner's right facing audience). Partner A leads 4 measures of any basic step while Partner B mirrors, then switch roles." },
+          { name: "Activity 4 · Beat Sync Freeze", mins: 6, mode: "Whole Class", desc: "Students practice steps to Ba-Ingles music; when music pauses, pairs freeze in balanced posture and check foot placement." }
+        ],
+        assessment: [
+          "Peer Checklist: Partners check off 4 of 5 steps performed with steady count and posture.",
+          "<strong>Accommodation:</strong> Learners who need slower pacing may use a clap-only beat or seated foot-tap practice."
+        ],
+        checks: [
+          "Groups completed all 5 step stations independently",
+          "Partners maintained 6-foot spacing and correct audience orientation",
+          "Learners transitioned smoothly between step-point, brush, and close step"
+        ],
+        ways: [
+          "<strong>Integration:</strong> Music (2/4 meter & phrasing) · Health (safe warm-up and joint mobility).",
+          "<strong>Extended Task:</strong> Practice the 5-step sequence for 3 minutes at home while counting aloud."
+        ]
+      },
+      {
+        num: "Session 3",
+        title: "Figure Assembly & Peer-Coaching Lab",
+        objectives: [
+          "<strong>Cognitive:</strong> Sequence the Ba-Ingles figures accurately and identify where the distinct Ilocano final figure begins.",
+          "<strong>Affective:</strong> Give constructive, respectful peer feedback during partner rehearsals.",
+          "<strong>Psychomotor:</strong> Connect all figures with a partner in time with the music."
+        ],
+        context: [
+          "Learners can execute individual steps and are ready to link them into full figures.",
+          "<strong>Support:</strong> Color-coded figure charts and peer-coach pairing prevent sequence overload."
+        ],
+        activities: [
+          { name: "Activity 1 · Figure Order Puzzle", mins: 8, mode: "Small Groups", desc: "Groups arrange scrambled figure-name strips into the right Ba-Ingles sequence before walking through the floor pathways." },
+          { name: "Activity 2 · Pair-Build & Link Lab", mins: 16, mode: "Pairs", desc: "Couples practice one figure at a time with slow counts, then chain Figure 1 → Figure 2 → Final Ilocano Figure with music cues." },
+          { name: "Activity 3 · Coach & Performer Swap", mins: 14, mode: "Sets of 2 Pairs", desc: "Pair A performs while Pair B uses the '2 Stars & 1 Wish' Peer Coaching Card (2 strengths + 1 tip on timing or spacing), then pairs swap roles." },
+          { name: "Activity 4 · Mini Dress-Rehearsal Circle", mins: 7, mode: "Whole Class", desc: "All sets run one continuous walkthrough together with music to build confidence for Session 4." }
+        ],
+        assessment: [
+          "Completed '2 Stars & 1 Wish' Peer Coaching Cards collected as formative evidence.",
+          "<strong>Accommodation:</strong> Visual sequence cards remain posted on the wall during rehearsal for quick reference."
+        ],
+        checks: [
+          "Pairs accurately linked transitions between figures",
+          "Special attention given to the distinct Ilocano final figure",
+          "Every student gave and received constructive peer feedback"
+        ],
+        ways: [
+          "<strong>Integration:</strong> Music (musical phrases) · GMRC (teamwork and respectful coaching).",
+          "<strong>Extended Task:</strong> Coordinate simple comfortable rehearsal attire with partner for the showcase."
+        ]
+      },
+      {
+        num: "Session 4",
+        title: "Student Showcase & Reflective Feedback",
+        objectives: [
+          "<strong>Cognitive:</strong> Recall the complete figure sequence and self-evaluate performance against clear criteria.",
+          "<strong>Affective:</strong> Display confidence, partner respect, and pride in Filipino folk dance.",
+          "<strong>Psychomotor:</strong> Perform the complete Ba-Ingles with accurate steps, rhythm, and formation."
+        ],
+        context: [
+          "Learners have practiced for 3 sessions and have varying levels of stage confidence.",
+          "<strong>Support:</strong> Supportive small-set showcase format and warm-up run reduce performance anxiety."
+        ],
+        activities: [
+          { name: "Activity 1 · Team Huddle & 5-Min Polish", mins: 8, mode: "Sets", desc: "Each dance set runs one self-directed warm-up and finalizes entrances, spacing, and exit bow." },
+          { name: "Activity 2 · Ba-Ingles Mini Showcase", mins: 24, mode: "Group Sets", desc: "Sets perform the complete Ba-Ingles with music while classmates serve as an encouraging audience and peer observers." },
+          { name: "Activity 3 · Compliment Gallery & Self-Rating", mins: 10, mode: "Pairs", desc: "After performing, learners rate their own teamwork and rhythm on a 4-level student rubric and write 1 compliment note for another set." },
+          { name: "Activity 4 · Reflection Circle", mins: 6, mode: "Whole Class", desc: "Students share one word describing how learning Ba-Ingles together made them feel and why preserving local dances matters." }
+        ],
+        assessment: [
+          "Performance Rubric (Steps, Rhythm, Formation, Teamwork, Expression) + Student Self-Assessment.",
+          "<strong>Accommodation:</strong> Learners with stage fright may perform in a larger supportive set or assist as rhythm/music cue lead before performing."
+        ],
+        checks: [
+          "Complete Ba-Ingles performed from saludo to final Ilocano figure",
+          "Students actively applauded and gave constructive peer compliments",
+          "Learners completed their self-rating and cultural reflection"
+        ],
+        ways: [
+          "<strong>Integration:</strong> GMRC (cultural pride) · English/Filipino (oral reflection).",
+          "<strong>Ways Forward:</strong> Students identify one folk dance skill they can apply to school cultural programs."
+        ]
+      }
+    ];
+
+    let activeView = "0";
+    let activePillar = "all";
+    let timerSecs = 300, timerHandle = null;
+
+    const stage = document.getElementById("stage");
+    const tDisplay = document.getElementById("tDisplay");
+    const tToggle = document.getElementById("tToggle");
+
+    function drawTimer() {
+      const m = String(Math.floor(timerSecs / 60)).padStart(2, "0");
+      const s = String(timerSecs % 60).padStart(2, "0");
+      tDisplay.textContent = `${m}:${s}`;
+    }
+    function setTimer(mins) {
+      clearInterval(timerHandle); timerHandle = null; tToggle.textContent = "Start";
+      timerSecs = mins * 60; drawTimer();
+    }
+    tToggle.onclick = () => {
+      if (timerHandle) { clearInterval(timerHandle); timerHandle = null; tToggle.textContent = "Start"; return; }
+      tToggle.textContent = "Pause";
+      timerHandle = setInterval(() => {
+        if (timerSecs > 0) { timerSecs--; drawTimer(); }
+        else { clearInterval(timerHandle); timerHandle = null; tToggle.textContent = "Done"; }
+      }, 1000);
+    };
+    document.getElementById("tReset").onclick = () => setTimer(5);
+
+    function renderSession(s, idx) {
+      const show = (p) => activePillar === "all" || activePillar === p ? "" : "hidden";
+      return `
+        <article class="session-card">
+          <header class="session-card__head">
+            <h2>${s.title}</h2>
+            <span class="session-badge">${s.num} of 4 · Student-Centered ILAW</span>
+          </header>
+
+          <section class="ilaw-block" ${show("intentions")}>
+            <div class="ilaw-label">I · Intentions. <span>Objectives &amp; Learner Context</span></div>
+            <div class="two-col">
+              <div class="box">
+                <h4>Learning Objectives</h4>
+                <ul class="list">${s.objectives.map((o) => `<li>${o}</li>`).join("")}</ul>
+              </div>
+              <div class="box">
+                <h4>Learner Context &amp; Support</h4>
+                <ul class="list">${s.context.map((c) => `<li>${c}</li>`).join("")}</ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="ilaw-block" ${show("experience")}>
+            <div class="ilaw-label">L · Learning Experience. <span>Student-Centered Activities (Click any activity)</span></div>
+            <div class="activities">
+              ${s.activities.map((a, i) => `
+                <details class="act" ${i === 0 ? "open" : ""}>
+                  <summary>
+                    <span class="act__title">${a.name}</span>
+                    <span class="act__tags">
+                      <span class="tag">${a.mode}</span>
+                      <span class="tag tag--gold">${a.mins} mins</span>
+                    </span>
+                  </summary>
+                  <div class="act__body">
+                    <p>${a.desc}</p>
+                    <button type="button" class="act__timer" data-mins="${a.mins}">Load ${a.mins}-min timer</button>
+                  </div>
+                </details>
+              `).join("")}
+            </div>
+          </section>
+
+          <section class="ilaw-block" ${show("assessment")}>
+            <div class="ilaw-label">A · Assessment. <span>Formative Check &amp; Interactive Teacher/Peer Checklist</span></div>
+            <div class="box">
+              <ul class="list">${s.assessment.map((a) => `<li>${a}</li>`).join("")}</ul>
+              <div class="rubric" data-rubric="${idx}">
+                ${s.checks.map((c) => `<label class="check-row"><input type="checkbox" /><span>${c}</span></label>`).join("")}
+              </div>
+              <p class="score-line" id="score-${idx}">0 / ${s.checks.length} criteria checked</p>
+            </div>
+          </section>
+
+          <section class="ilaw-block" ${show("ways")}>
+            <div class="ilaw-label">W · Ways Forward. <span>Integration &amp; Extended Learning</span></div>
+            <div class="box">
+              <ul class="list">${s.ways.map((w) => `<li>${w}</li>`).join("")}</ul>
+            </div>
+          </section>
+        </article>
+      `;
+    }
+
+    function renderMatrix() {
+      return `
+        <div class="matrix">
+          ${SESSIONS.map((s) => `
+            <div class="matrix__col">
+              <span class="session-badge">${s.num}</span>
+              <h3>${s.title}</h3>
+              <div class="matrix__item"><strong>Intentions.</strong>${s.objectives[0].replace(/<[^>]+>/g, "")}</div>
+              <div class="matrix__item"><strong>Learning Experience.</strong>${s.activities.map((a) => `${a.name} (${a.mins}m)`).join(" · ")}</div>
+              <div class="matrix__item"><strong>Assessment.</strong>${s.assessment[0]}</div>
+              <div class="matrix__item"><strong>Ways Forward.</strong>${s.ways[0].replace(/<[^>]+>/g, "")}</div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function render() {
+      if (activeView === "all") {
+        document.getElementById("pillarFilter").style.display = "none";
+        stage.innerHTML = renderMatrix();
+      } else {
+        document.getElementById("pillarFilter").style.display = "flex";
+        const idx = Number(activeView);
+        stage.innerHTML = `<div class="session-view">${renderSession(SESSIONS[idx], idx)}</div>`;
+        stage.querySelectorAll(".act__timer").forEach((b) => {
+          b.onclick = () => { setTimer(Number(b.dataset.mins)); window.scrollTo({ top: 0, behavior: "smooth" }); };
+        });
+        const rubric = stage.querySelector(".rubric");
+        if (rubric) {
+          const boxes = [...rubric.querySelectorAll("input")];
+          const scoreEl = document.getElementById(`score-${idx}`);
+          boxes.forEach((box) => {
+            box.onchange = () => {
+              box.closest(".check-row").classList.toggle("done", box.checked);
+              const done = boxes.filter((b) => b.checked).length;
+              scoreEl.textContent = `${done} / ${boxes.length} criteria checked`;
+            };
+          });
+        }
+      }
+    }
+
+    document.querySelectorAll("#sessionTabs .tab").forEach((t) => {
+      t.onclick = () => {
+        document.querySelectorAll("#sessionTabs .tab").forEach((x) => x.classList.remove("active"));
+        t.classList.add("active");
+        activeView = t.dataset.view;
+        render();
+      };
+    });
+    document.querySelectorAll("#pillarFilter .pillar-btn").forEach((p) => {
+      p.onclick = () => {
+        document.querySelectorAll("#pillarFilter .pillar-btn").forEach((x) => x.classList.remove("active"));
+        p.classList.add("active");
+        activePillar = p.dataset.p;
+        render();
+      };
+    });
+
+    drawTimer();
+    render();
+  </script>
+</body>
+</html>
