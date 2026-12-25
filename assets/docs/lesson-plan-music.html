@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ILAW 4-Session DLL · Music and Arts 7 (Philippine Theater) · Rowell M. Quibrantos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JJVVBMKPGH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JJVVBMKPGH');
+  </script>
+  <style>
+    :root {
+      --bg: #0e0e10; --surface: #141417; --raised: #1c1c22;
+      --text: #f2efe9; --text-2: #a6a29a; --muted: #76726b;
+      --line: rgba(242, 239, 233, 0.09); --line-strong: rgba(242, 239, 233, 0.18);
+      --accent: #c8a45d; --ok: #4cc38a;
+      --serif: "Fraunces", Georgia, serif; --sans: "Inter", system-ui, sans-serif; --mono: "JetBrains Mono", monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.6; font-size: 14px; padding-bottom: 64px; font-variant-numeric: tabular-nums; }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+    .mono { font-family: var(--mono); }
+    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(14,14,16,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .topbar__inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 8px; font: 500 13px/1 var(--sans); text-decoration: none; cursor: pointer; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text); }
+    .btn:hover { background: var(--raised); }
+    .btn--primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .btn--primary:hover { background: #fff; }
+    .doc-head { padding: 36px 0 24px; border-bottom: 1px solid var(--line); }
+    .kicker { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 8px; }
+    h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.12; margin-bottom: 10px; }
+    .sub { color: var(--text-2); max-width: 72ch; }
+    .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 24px; }
+    .meta div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+    .meta span { display: block; font-size: 11px; color: var(--muted); font-family: var(--mono); margin-bottom: 4px; }
+    .meta strong { font-size: 13px; font-weight: 500; color: var(--text); }
+    .standards { margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 8px; }
+    .standards p { font-size: 13px; color: var(--text-2); }
+    .standards strong { color: var(--accent); font-weight: 500; }
+    .controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab { height: 36px; padding: 0 14px; border-radius: 8px; cursor: pointer; font: 500 13px/1 var(--sans); background: var(--surface); color: var(--text-2); border: 1px solid var(--line); }
+    .tab:hover { color: var(--text); border-color: var(--line-strong); }
+    .tab.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .timer-pill { display: inline-flex; align-items: center; gap: 10px; padding: 6px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line-strong); }
+    .timer-pill strong { font-family: var(--mono); font-size: 14px; color: var(--accent); min-width: 48px; }
+    .timer-pill button { height: 26px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--raised); color: var(--text); font-size: 12px; cursor: pointer; }
+    .pillars { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px; }
+    .pillar-btn { height: 30px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: 500 12px/1 var(--mono); cursor: pointer; }
+    .pillar-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(200,164,93,.08); }
+    .session-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+    .session-card__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .session-card__head h2 { font-family: var(--serif); font-weight: 400; font-size: 24px; }
+    .session-badge { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+    .ilaw-block { padding: 18px 0; border-top: 1px solid var(--line); }
+    .ilaw-block:first-of-type { padding-top: 0; border-top: 0; }
+    .ilaw-block[hidden] { display: none; }
+    .ilaw-label { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 12px; }
+    .ilaw-label span { color: var(--muted); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .box { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+    .box h4 { font-size: 13px; font-weight: 600; margin-bottom: 8px; color: var(--text); }
+    .list { list-style: none; display: grid; gap: 6px; }
+    .list li { position: relative; padding-left: 14px; color: var(--text-2); font-size: 13.5px; }
+    .list li::before { content: ""; position: absolute; left: 0; top: 9px; width: 5px; height: 1px; background: var(--accent); }
+    .list strong { color: var(--text); font-weight: 500; }
+    .activities { display: grid; gap: 10px; }
+    .act { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .act summary { list-style: none; cursor: pointer; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .act summary::-webkit-details-marker { display: none; }
+    .act__title { font-weight: 500; color: var(--text); }
+    .act__tags { display: flex; gap: 8px; align-items: center; }
+    .tag { font-family: var(--mono); font-size: 11px; padding: 3px 8px; border-radius: 5px; background: var(--raised); color: var(--text-2); border: 1px solid var(--line); }
+    .tag--gold { color: var(--accent); border-color: rgba(200,164,93,.35); }
+    .act__body { padding: 12px 16px 16px; border-top: 1px solid var(--line); color: var(--text-2); font-size: 13.5px; display: grid; gap: 8px; }
+    .act__timer { justify-self: start; height: 28px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--accent); font: 500 12px/1 var(--mono); cursor: pointer; }
+    .rubric { display: grid; gap: 8px; margin-top: 12px; }
+    .check-row { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+    .check-row input { accent-color: var(--accent); width: 16px; height: 16px; }
+    .check-row.done { border-color: rgba(76,195,138,.4); color: var(--text); }
+    .score-line { margin-top: 10px; font-family: var(--mono); font-size: 12px; color: var(--ok); }
+    .matrix { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .matrix__col { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 12px; align-content: start; }
+    .matrix__col h3 { font-family: var(--serif); font-weight: 400; font-size: 18px; }
+    .matrix__item { border-top: 1px solid var(--line); padding-top: 10px; font-size: 12.5px; color: var(--text-2); }
+    .matrix__item strong { display: block; font-family: var(--mono); font-size: 11px; color: var(--accent); margin-bottom: 4px; }
+    .foot { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); }
+    @media (max-width: 900px) { .meta, .matrix { grid-template-columns: repeat(2, 1fr); } .two-col { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .meta, .matrix { grid-template-columns: 1fr; } .session-card { padding: 18px; } }
+    @media print {
+      body { background: #fff; color: #111; }
+      .topbar, .controls, .pillars, .act__timer { display: none !important; }
+      .session-card, .meta div, .standards, .box, .act, .matrix__col { background: #fff; border-color: #ccc; color: #111; }
+      .sub, .list li, .act__body, .standards p, .matrix__item { color: #333; }
+      .kicker, .ilaw-label, .session-badge, .standards strong, .matrix__item strong { color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap topbar__inner">
+      <a href="../../index.html#materials" class="btn">← Back to Portfolio</a>
+      <button class="btn btn--primary" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <header class="doc-head">
+      <p class="kicker">ILAW 4-Session Daily Lesson Plan · Student-Centered Edition · Talavera National High School</p>
+      <h1>Post-War Nationalism &amp; Philippine Theater Studio</h1>
+      <p class="sub">Interactive 4-session ILAW DLL built around learner-driven theater labs: soundscape mapping, Bodabil freeze-frames, street-play scripting, and peer-evaluated stage vignettes.</p>
+
+      <div class="meta">
+        <div><span>Learning Area</span><strong>Music and Arts 7</strong></div>
+        <div><span>Teacher</span><strong>Rowell M. Quibrantos, LPT</strong></div>
+        <div><span>Grade &amp; Sections</span><strong>7 – Tenacity · MH Del Pilar · Purity</strong></div>
+        <div><span>Duration &amp; Format</span><strong>4 Sessions · ILAW Format</strong></div>
+      </div>
+
+      <div class="standards">
+        <p><strong>Learning Competency:</strong> Explain how nationalism, including the issues surrounding this concept, influences the performing and visual arts of the Philippines and selected Southeast Asian countries.</p>
+        <p><strong>Content Standard:</strong> Learners demonstrate understanding of nationalistic Music and Arts common to the Philippines and selected Southeast Asian countries.</p>
+        <p><strong>Performance Standard:</strong> Learners collaboratively produce an integrative creative theater work reflective of post-war nationalistic expressions.</p>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="tabs" id="sessionTabs" role="tablist">
+        <button class="tab active" data-view="0">Session 1 · Sound &amp; Map</button>
+        <button class="tab" data-view="1">Session 2 · Bodabil Lab</button>
+        <button class="tab" data-view="2">Session 3 · Script &amp; Rehearse</button>
+        <button class="tab" data-view="3">Session 4 · Mini-Stage</button>
+        <button class="tab" data-view="all">Full 4-Session ILAW Grid</button>
+      </div>
+      <div class="timer-pill">
+        <span class="mono" style="font-size:11px;color:var(--muted)">ACTIVITY TIMER</span>
+        <strong id="tDisplay">05:00</strong>
+        <button id="tToggle" type="button">Start</button>
+        <button id="tReset" type="button">Reset</button>
+      </div>
+    </div>
+
+    <div class="pillars" id="pillarFilter">
+      <button class="pillar-btn active" data-p="all">All ILAW Pillars</button>
+      <button class="pillar-btn" data-p="intentions">I · Intentions.</button>
+      <button class="pillar-btn" data-p="experience">L · Learning Experience.</button>
+      <button class="pillar-btn" data-p="assessment">A · Assessment.</button>
+      <button class="pillar-btn" data-p="ways">W · Ways Forward.</button>
+    </div>
+
+    <div id="stage"></div>
+
+    <footer class="foot">
+      <span>Prepared by: Rowell M. Quibrantos, MLSB Teacher · Talavera National High School</span>
+      <span class="mono">References: MATATAG Lesson Exemplar · Learning Activity Sheet</span>
+    </footer>
+  </main>
+
+  <script>
+    const SESSIONS = [
+      {
+        num: "Session 1",
+        title: "Nationalism Soundscape & Concept Mapping",
+        objectives: [
+          "<strong>Cognitive:</strong> Explain how post-war nationalism shaped performing arts in the Philippines and Southeast Asia.",
+          "<strong>Affective:</strong> Express appreciation for Filipino and regional resilience through group inquiry.",
+          "<strong>Psychomotor:</strong> Co-create a visual concept map linking nationalistic themes to songs and theater."
+        ],
+        context: [
+          "Learners know basic Philippine history from Araling Panlipunan but need active links to music and theater.",
+          "<strong>Support:</strong> Audio clips, printed bilingual lyric strips, and visual key-term cards."
+        ],
+        activities: [
+          { name: "Activity 1 · Anthem & Emotion Listening Lab", mins: 10, mode: "Pairs", desc: "Students listen to excerpts of Lupang Hinirang and Indonesia Pusaka, circle mood words on their Listening Card, and discuss with a partner how music builds national pride." },
+          { name: "Activity 2 · Gallery Walk: Post-War Clues", mins: 14, mode: "Small Groups", desc: "Groups walk around 4 wall posters (Post-War Recovery, Cultural Pride, Stage & Song, SEA Neighbors) and post 1 sticky-note question or connection on each poster." },
+          { name: "Activity 3 · Collaborative Concept Map", mins: 16, mode: "Teams of 4", desc: "Using manila paper and markers, teams draw a visual map connecting 'Post-War Nationalism' to Music, Dance, Theater, and Community Values, then present a 1-minute pitch." },
+          { name: "Activity 4 · 1-Sentence Synthesis Wall", mins: 5, mode: "Individual", desc: "Each student writes one takeaway linking arts and nationalism on a strip and posts it on the board." }
+        ],
+        assessment: [
+          "Team Concept Map checked for accuracy and clear examples from the Philippines and Southeast Asia.",
+          "<strong>Accommodation:</strong> Students may sketch symbols or icons instead of writing long definitions."
+        ],
+        checks: [
+          "Pairs compared emotional themes in Philippine and Indonesian patriotic music",
+          "Teams completed a clear 4-branch visual concept map",
+          "Students connected post-war history to local performing arts"
+        ],
+        ways: [
+          "<strong>Integration:</strong> Araling Panlipunan (Post-war SEA history) · GMRC (national pride).",
+          "<strong>Extended Task:</strong> Ask elders at home what songs or stage shows were popular in town fiestas."
+        ]
+      },
+      {
+        num: "Session 2",
+        title: "Bodabil Variety & Freeze-Frame Workshop",
+        objectives: [
+          "<strong>Cognitive:</strong> Identify key characteristics and social roles of Bodabil in post-war Philippine theater.",
+          "<strong>Affective:</strong> Value how humor, song, and variety shows lifted community spirits.",
+          "<strong>Psychomotor:</strong> Perform a 30-second Bodabil-inspired variety freeze-frame or mini-skit."
+        ],
+        context: [
+          "Learners relate naturally to variety shows, music, and comedy.",
+          "<strong>Support:</strong> Silent freeze-frames (tableaux) first so shy learners feel comfortable before speaking."
+        ],
+        activities: [
+          { name: "Activity 1 · Fiesta Variety Brainstorm", mins: 8, mode: "Small Groups", desc: "Teams list acts they see in fiesta variety shows (singing, comedy, dance, magic) and compare them with classic post-war Bodabil cards." },
+          { name: "Activity 2 · 30-Second Bodabil Freeze-Frame", mins: 15, mode: "Groups of 5", desc: "Each group picks a Bodabil prompt card (Comedian Duo, Folk Singer, Slapstick Trio, Band Leader) and builds a silent 3-pose tableau that comes alive for 10 seconds when tapped." },
+          { name: "Activity 3 · Guess-the-Theme Audience Game", mins: 14, mode: "Whole Class", desc: "Audience groups guess the mood and message of each freeze-frame, identifying how Bodabil blended entertainment with Filipino resilience." },
+          { name: "Activity 4 · Peer Shout-Out Circle", mins: 6, mode: "Whole Class", desc: "Each group gives one specific shout-out to another team's facial expression or teamwork." }
+        ],
+        assessment: [
+          "Observation checklist on group participation, clear Bodabil traits, and expressive posture.",
+          "<strong>Accommodation:</strong> Non-speaking roles (sound effects, prop cue, narrator) available for anxious performers."
+        ],
+        checks: [
+          "Groups identified at least 3 distinct features of Bodabil",
+          "Every learner participated in a freeze-frame or support role",
+          "Audience peers actively decoded the theme of each mini-skit"
+        ],
+        ways: [
+          "<strong>Integration:</strong> English/Filipino (expressive storytelling) · PE (body expression & staging).",
+          "<strong>Extended Task:</strong> Brainstorm one community or youth issue that can be shown respectfully in a short play."
+        ]
+      },
+      {
+        num: "Session 3",
+        title: "Street Play & Protest Theater Co-Creation Lab",
+        objectives: [
+          "<strong>Cognitive:</strong> Explain how street plays and protest theater express civic awareness and social themes.",
+          "<strong>Affective:</strong> Show empathy, respect, and cooperation while collaborating on group drama roles.",
+          "<strong>Psychomotor:</strong> Draft and rehearse a 2-minute street-play or tableau vignette."
+        ],
+        context: [
+          "Learners are ready to move from short freeze-frames to structured 2-minute group vignettes.",
+          "<strong>Support:</strong> 4-box storyboards and clear flexible roles (Writer, Actor, Sound/Prop Lead, Director)."
+        ],
+        activities: [
+          { name: "Activity 1 · Role Selection & Storyboard Jam", mins: 14, mode: "Groups of 5–6", desc: "Teams choose a constructive civic theme (environment, kindness, unity, heritage), assign roles, and map Beginning–Conflict–Message–Ending on a 4-box Storyboard Sheet." },
+          { name: "Activity 2 · Sound & Prop Maker Station", mins: 10, mode: "Small Groups", desc: "Prop and sound leads craft simple cardboard placards or rhythmic body-percussion cues to make their street play audible without microphones." },
+          { name: "Activity 3 · Guided Rehearsal & Peer Swap", mins: 16, mode: "Paired Groups", desc: "Two groups perform a rough run for each other and exchange 1 clarity suggestion using a Peer Rehearsal Card." },
+          { name: "Activity 4 · Final Readiness Check", mins: 5, mode: "Groups", desc: "Teams finalize cues, blocking, and 2-minute timing for Session 4." }
+        ],
+        assessment: [
+          "Completed 4-Box Storyboard Sheet + Peer Rehearsal Card check.",
+          "<strong>Accommodation:</strong> Sentence starters and visual cue strips provided for groups needing script scaffolding."
+        ],
+        checks: [
+          "Every group member held an active creative or stage role",
+          "Storyboard clearly communicated a positive civic or nationalistic message",
+          "Groups incorporated at least 1 peer suggestion during rehearsal"
+        ],
+        ways: [
+          "<strong>Integration:</strong> Araling Panlipunan (civic voice) · GMRC (empathy and inclusive teamwork).",
+          "<strong>Extended Task:</strong> Bring simple recycled props or costumes from home for the mini-stage."
+        ]
+      },
+      {
+        num: "Session 4",
+        title: "Mini-Stage Showcase & Regional Reflection",
+        objectives: [
+          "<strong>Cognitive:</strong> Compare Philippine post-war theater with Southeast Asian nationalistic performing arts.",
+          "<strong>Affective:</strong> Demonstrate confidence, active listening, and constructive pride in Filipino heritage.",
+          "<strong>Psychomotor:</strong> Present the group's 2-minute theater vignette and deliver a brief reflection."
+        ],
+        context: [
+          "Groups have rehearsed and are ready to share their vignettes in a supportive classroom theater.",
+          "<strong>Support:</strong> Brief 3-minute warm-up huddle and positive audience norms before performances."
+        ],
+        activities: [
+          { name: "Activity 1 · Actor Warm-Up & Vocal Shakeout", mins: 5, mode: "Whole Class", desc: "Student volunteers lead a quick 8-count shakeout and projection warm-up to release stage nerves." },
+          { name: "Activity 2 · Classroom Mini-Stage Showcase", mins: 26, mode: "Group Teams", desc: "Each group performs their 2-minute Bodabil/Street Play vignette while classmates complete a Peer Appreciation Card noting message clarity and teamwork." },
+          { name: "Activity 3 · SEA Arts Comparison Huddle", mins: 8, mode: "Pairs", desc: "Pairs connect one element from the performances (music, movement, civic message) to Southeast Asian performing arts discussed in Session 1." },
+          { name: "Activity 4 · Open-Mic Reflection", mins: 6, mode: "Whole Class", desc: "Volunteers share how creating theater together changed how they view Filipino and Southeast Asian arts." }
+        ],
+        assessment: [
+          "Performance Rubric (Theme Clarity, Creativity, Voice/Expression, Teamwork) + Peer Appreciation Cards.",
+          "<strong>Accommodation:</strong> Groups may present as narrated tableaux if learners prefer visual staging over memorized lines."
+        ],
+        checks: [
+          "Groups presented their 2-minute vignettes with clear message and energy",
+          "Classmates wrote respectful, specific Peer Appreciation Cards",
+          "Learners articulated connections between Philippine and SEA arts"
+        ],
+        ways: [
+          "<strong>Integration:</strong> GMRC (respectful audience habits) · English/Filipino (oral reflection).",
+          "<strong>Ways Forward:</strong> Invite standout vignettes to perform during school cultural or Buwan ng Wika programs."
+        ]
+      }
+    ];
+
+    let activeView = "0", activePillar = "all", timerSecs = 300, timerHandle = null;
+    const stage = document.getElementById("stage");
+    const tDisplay = document.getElementById("tDisplay");
+    const tToggle = document.getElementById("tToggle");
+
+    function drawTimer() {
+      tDisplay.textContent = `${String(Math.floor(timerSecs / 60)).padStart(2, "0")}:${String(timerSecs % 60).padStart(2, "0")}`;
+    }
+    function setTimer(mins) {
+      clearInterval(timerHandle); timerHandle = null; tToggle.textContent = "Start";
+      timerSecs = mins * 60; drawTimer();
+    }
+    tToggle.onclick = () => {
+      if (timerHandle) { clearInterval(timerHandle); timerHandle = null; tToggle.textContent = "Start"; return; }
+      tToggle.textContent = "Pause";
+      timerHandle = setInterval(() => {
+        if (timerSecs > 0) { timerSecs--; drawTimer(); }
+        else { clearInterval(timerHandle); timerHandle = null; tToggle.textContent = "Done"; }
+      }, 1000);
+    };
+    document.getElementById("tReset").onclick = () => setTimer(5);
+
+    function renderSession(s, idx) {
+      const show = (p) => activePillar === "all" || activePillar === p ? "" : "hidden";
+      return `
+        <article class="session-card">
+          <header class="session-card__head">
+            <h2>${s.title}</h2>
+            <span class="session-badge">${s.num} of 4 · Student-Centered ILAW</span>
+          </header>
+          <section class="ilaw-block" ${show("intentions")}>
+            <div class="ilaw-label">I · Intentions. <span>Objectives &amp; Learner Context</span></div>
+            <div class="two-col">
+              <div class="box"><h4>Learning Objectives</h4><ul class="list">${s.objectives.map((o) => `<li>${o}</li>`).join("")}</ul></div>
+              <div class="box"><h4>Learner Context &amp; Support</h4><ul class="list">${s.context.map((c) => `<li>${c}</li>`).join("")}</ul></div>
+            </div>
+          </section>
+          <section class="ilaw-block" ${show("experience")}>
+            <div class="ilaw-label">L · Learning Experience. <span>Student-Centered Activities (Click any activity)</span></div>
+            <div class="activities">
+              ${s.activities.map((a, i) => `
+                <details class="act" ${i === 0 ? "open" : ""}>
+                  <summary>
+                    <span class="act__title">${a.name}</span>
+                    <span class="act__tags"><span class="tag">${a.mode}</span><span class="tag tag--gold">${a.mins} mins</span></span>
+                  </summary>
+                  <div class="act__body">
+                    <p>${a.desc}</p>
+                    <button type="button" class="act__timer" data-mins="${a.mins}">Load ${a.mins}-min timer</button>
+                  </div>
+                </details>
+              `).join("")}
+            </div>
+          </section>
+          <section class="ilaw-block" ${show("assessment")}>
+            <div class="ilaw-label">A · Assessment. <span>Formative Check &amp; Interactive Checklist</span></div>
+            <div class="box">
+              <ul class="list">${s.assessment.map((a) => `<li>${a}</li>`).join("")}</ul>
+              <div class="rubric" data-rubric="${idx}">
+                ${s.checks.map((c) => `<label class="check-row"><input type="checkbox" /><span>${c}</span></label>`).join("")}
+              </div>
+              <p class="score-line" id="score-${idx}">0 / ${s.checks.length} criteria checked</p>
+            </div>
+          </section>
+          <section class="ilaw-block" ${show("ways")}>
+            <div class="ilaw-label">W · Ways Forward. <span>Integration &amp; Extended Learning</span></div>
+            <div class="box"><ul class="list">${s.ways.map((w) => `<li>${w}</li>`).join("")}</ul></div>
+          </section>
+        </article>`;
+    }
+
+    function renderMatrix() {
+      return `<div class="matrix">${SESSIONS.map((s) => `
+        <div class="matrix__col">
+          <span class="session-badge">${s.num}</span>
+          <h3>${s.title}</h3>
+          <div class="matrix__item"><strong>Intentions.</strong>${s.objectives[0].replace(/<[^>]+>/g, "")}</div>
+          <div class="matrix__item"><strong>Learning Experience.</strong>${s.activities.map((a) => `${a.name} (${a.mins}m)`).join(" · ")}</div>
+          <div class="matrix__item"><strong>Assessment.</strong>${s.assessment[0]}</div>
+          <div class="matrix__item"><strong>Ways Forward.</strong>${s.ways[0].replace(/<[^>]+>/g, "")}</div>
+        </div>`).join("")}</div>`;
+    }
+
+    function render() {
+      if (activeView === "all") {
+        document.getElementById("pillarFilter").style.display = "none";
+        stage.innerHTML = renderMatrix();
+      } else {
+        document.getElementById("pillarFilter").style.display = "flex";
+        const idx = Number(activeView);
+        stage.innerHTML = renderSession(SESSIONS[idx], idx);
+        stage.querySelectorAll(".act__timer").forEach((b) => {
+          b.onclick = () => { setTimer(Number(b.dataset.mins)); window.scrollTo({ top: 0, behavior: "smooth" }); };
+        });
+        const rubric = stage.querySelector(".rubric");
+        if (rubric) {
+          const boxes = [...rubric.querySelectorAll("input")];
+          const scoreEl = document.getElementById(`score-${idx}`);
+          boxes.forEach((box) => {
+            box.onchange = () => {
+              box.closest(".check-row").classList.toggle("done", box.checked);
+              scoreEl.textContent = `${boxes.filter((b) => b.checked).length} / ${boxes.length} criteria checked`;
+            };
+          });
+        }
+      }
+    }
+
+    document.querySelectorAll("#sessionTabs .tab").forEach((t) => {
+      t.onclick = () => {
+        document.querySelectorAll("#sessionTabs .tab").forEach((x) => x.classList.remove("active"));
+        t.classList.add("active"); activeView = t.dataset.view; render();
+      };
+    });
+    document.querySelectorAll("#pillarFilter .pillar-btn").forEach((p) => {
+      p.onclick = () => {
+        document.querySelectorAll("#pillarFilter .pillar-btn").forEach((x) => x.classList.remove("active"));
+        p.classList.add("active"); activePillar = p.dataset.p; render();
+      };
+    });
+    drawTimer(); render();
+  </script>
+</body>
+</html>
