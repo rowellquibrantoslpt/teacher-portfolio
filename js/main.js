@@ -141,4 +141,19 @@
     if (e.key === "ArrowLeft") showLb(lbIdx - 1);
     if (e.key === "ArrowRight") showLb(lbIdx + 1);
   });
+
+  // Track CV downloads and contact clicks in Google Analytics
+  document.querySelectorAll('a[download]').forEach((el) => {
+    el.addEventListener("click", () => {
+      if (typeof gtag === "function") gtag("event", "cv_download", { file_name: "Rowell-Quibrantos-CV.pdf" });
+    });
+  });
+  document.querySelectorAll('a[href^="mailto:"], a[href^="https://wa.me/"]').forEach((el) => {
+    el.addEventListener("click", () => {
+      if (typeof gtag === "function") {
+        const channel = el.href.startsWith("mailto:") ? "email" : "whatsapp";
+        gtag("event", "contact_click", { contact_channel: channel });
+      }
+    });
+  });
 })();
