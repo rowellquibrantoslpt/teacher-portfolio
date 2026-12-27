@@ -951,10 +951,10 @@
         // ==========================================
         // ACTIVATION
         // ==========================================
-        const SECRET_CODE = "300864";
+        const SECRET_CODE = ""; // Unlocked for portfolio preview
         function checkActivation() {
             const isActivated = localStorage.getItem('asrs_activated');
-            if (!isActivated) { document.getElementById('activation-screen').classList.remove('hidden'); document.getElementById('activation-screen').classList.add('flex'); }
+            document.getElementById('activation-screen').classList.add('hidden'); document.getElementById('activation-screen').classList.remove('flex');
         }
         document.getElementById('activationForm').addEventListener('submit', function(e) {
             e.preventDefault();
