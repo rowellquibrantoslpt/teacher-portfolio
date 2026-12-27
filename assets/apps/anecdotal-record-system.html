@@ -1,0 +1,2444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Student Anecdotal Record System</title>
+    <link rel="icon" type="image/png" href="data:image/png;base64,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" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script src="https://unpkg.com/dexie@3.2.4/dist/dexie.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(250,204,21,0.5); border-radius:4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(250,204,21,0.8); }
+        option { background-color:#1e3a8a; color:white; }
+
+        #toast { position:fixed; bottom:30px; right:30px; padding:16px 24px; border-radius:12px; font-weight:bold; z-index:99999; box-shadow:0 10px 40px rgba(0,0,0,0.5); transform:translateY(120px); opacity:0; transition:all 0.5s cubic-bezier(0.68,-0.55,0.265,1.55); max-width:450px; font-size:15px; pointer-events:none; }
+        #toast.show { transform:translateY(0); opacity:1; pointer-events:auto; }
+        #toast.success { background:#065f46; color:#d1fae5; border-left:5px solid #34d399; }
+        #toast.error { background:#7f1d1d; color:#fca5a5; border-left:5px solid #f87171; }
+        #toast.info { background:#1e3a5f; color:#93c5fd; border-left:5px solid #60a5fa; }
+
+        .slide-panel { max-height:0; overflow:hidden; transition:max-height 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.3s ease, margin 0.3s ease; opacity:0; margin-bottom:0; }
+        .slide-panel.open { max-height:800px; opacity:1; margin-bottom:24px; }
+
+        .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); z-index:9999; align-items:center; justify-content:center; }
+        .modal-overlay.active { display:flex; }
+        .modal-box { background:#1a2744; border:1px solid rgba(255,255,255,0.15); border-radius:24px; padding:32px; max-width:550px; width:90%; max-height:90vh; overflow-y:auto; box-shadow:0 25px 60px rgba(0,0,0,0.6); animation:modalFadeIn 0.3s ease; }
+        @keyframes modalFadeIn { from { opacity:0; transform:scale(0.95) translateY(20px); } to { opacity:1; transform:scale(1) translateY(0); } }
+        .modal-box h3 { color:#facc15; font-size:1.3rem; font-weight:700; margin-bottom:20px; display:flex; align-items:center; gap:10px; }
+        .modal-box label { color:#d1d5db; font-size:0.85rem; font-weight:500; display:block; margin-bottom:4px; }
+        .modal-box input, .modal-box select { width:100%; background:rgba(30,58,138,0.5); color:white; border:1px solid rgba(255,255,255,0.15); border-radius:10px; padding:10px 14px; margin-bottom:14px; outline:none; transition:border-color 0.3s; }
+        .modal-box input:focus, .modal-box select:focus { border-color:#facc15; ring:2px solid #facc15; }
+        .modal-box .btn-save { background:#facc15; color:#1e3a8a; font-weight:700; padding:12px 24px; border-radius:10px; border:none; cursor:pointer; transition:background 0.3s; width:100%; font-size:1rem; }
+        .modal-box .btn-save:hover { background:#fbbf24; }
+        .modal-box .btn-cancel { background:rgba(255,255,255,0.08); color:#9ca3af; font-weight:600; padding:12px 24px; border-radius:10px; border:1px solid rgba(255,255,255,0.1); cursor:pointer; transition:background 0.3s; width:100%; margin-top:8px; font-size:1rem; }
+        .modal-box .btn-cancel:hover { background:rgba(255,255,255,0.15); }
+        .modal-box .file-input-wrapper { background:rgba(30,58,138,0.3); border:1px dashed rgba(255,255,255,0.2); border-radius:10px; padding:12px; margin-bottom:14px; text-align:center; cursor:pointer; transition:border-color 0.3s; }
+        .modal-box .file-input-wrapper:hover { border-color:#facc15; }
+        .modal-box .file-input-wrapper input[type="file"] { display:none; }
+        .modal-box .file-input-wrapper label { color:#9ca3af; cursor:pointer; font-size:0.9rem; display:flex; align-items:center; justify-content:center; gap:8px; }
+        .modal-box .file-input-wrapper label i { color:#facc15; }
+        .modal-box .current-photo { display:flex; align-items:center; gap:12px; margin-bottom:12px; padding:8px 12px; background:rgba(255,255,255,0.05); border-radius:10px; }
+        .modal-box .current-photo img { width:50px; height:50px; border-radius:50%; object-fit:cover; border:2px solid rgba(255,255,255,0.1); }
+        .modal-box .current-photo span { color:#9ca3af; font-size:0.85rem; }
+
+        .footer-copyright { border-top:1px solid rgba(255,255,255,0.05); padding-top:12px; margin-top:8px; }
+        .footer-copyright p { font-size:10px; color:rgba(255,255,255,0.3); text-align:center; line-height:1.5; }
+        .footer-copyright .name { color:rgba(255,255,255,0.4); font-weight:500; }
+
+        .student-avatar-xl { width:100px; height:100px; font-size:40px; }
+        .student-name-xl { font-size:1.5rem; font-weight:700; }
+        
+        /* Parent Report Modal */
+        .parent-modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); backdrop-filter:blur(8px); z-index:99999; align-items:center; justify-content:center; }
+        .parent-modal-overlay.active { display:flex; }
+        .parent-modal-box { background:#1a2744; border:1px solid rgba(255,255,255,0.15); border-radius:24px; padding:32px; max-width:600px; width:92%; max-height:90vh; overflow-y:auto; box-shadow:0 25px 60px rgba(0,0,0,0.7); animation:modalFadeIn 0.3s ease; }
+        .parent-modal-box h3 { color:#facc15; font-size:1.3rem; font-weight:700; margin-bottom:20px; display:flex; align-items:center; gap:10px; }
+        .parent-modal-box label { color:#d1d5db; font-size:0.85rem; font-weight:500; display:block; margin-bottom:4px; }
+        .parent-modal-box input, .parent-modal-box select, .parent-modal-box textarea { width:100%; background:rgba(30,58,138,0.5); color:white; border:1px solid rgba(255,255,255,0.15); border-radius:10px; padding:10px 14px; margin-bottom:14px; outline:none; transition:border-color 0.3s; font-family:inherit; }
+        .parent-modal-box input:focus, .parent-modal-box select:focus, .parent-modal-box textarea:focus { border-color:#facc15; ring:2px solid #facc15; }
+        .parent-modal-box textarea { resize:vertical; min-height:80px; }
+        .parent-modal-box .btn-primary { background:#facc15; color:#1e3a8a; font-weight:700; padding:12px 24px; border-radius:10px; border:none; cursor:pointer; transition:background 0.3s; width:100%; font-size:1rem; }
+        .parent-modal-box .btn-primary:hover { background:#fbbf24; }
+        .parent-modal-box .btn-secondary { background:rgba(255,255,255,0.08); color:#9ca3af; font-weight:600; padding:12px 24px; border-radius:10px; border:1px solid rgba(255,255,255,0.1); cursor:pointer; transition:background 0.3s; width:100%; margin-top:8px; font-size:1rem; }
+        .parent-modal-box .btn-secondary:hover { background:rgba(255,255,255,0.15); }
+        .parent-modal-box .btn-group { display:flex; gap:10px; margin-top:8px; }
+        .parent-modal-box .btn-group button { flex:1; }
+        .parent-modal-box .suggestion-badge { display:inline-block; background:rgba(250,204,21,0.15); color:#facc15; padding:4px 12px; border-radius:20px; font-size:0.75rem; cursor:pointer; border:1px solid rgba(250,204,21,0.2); transition:all 0.2s; margin:2px; }
+        .parent-modal-box .suggestion-badge:hover { background:rgba(250,204,21,0.3); }
+        .parent-modal-box .suggestion-container { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:12px; }
+
+        /* Sidebar nav active highlight */
+        .nav-link.active { background:rgba(250,204,21,0.15) !important; color:#facc15 !important; border-left:3px solid #facc15; box-shadow:0 0 14px rgba(250,204,21,0.2); }
+        .nav-link.active i { color:#facc15 !important; }
+
+        /* Student list in records */
+        .student-list-item { cursor:pointer; padding:10px 14px; border-radius:10px; transition:all 0.2s; border:1px solid transparent; border-left:3px solid transparent; }
+        .student-list-item:hover { background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.1); }
+        .student-list-item.active { background:rgba(250,204,21,0.18); border-color:rgba(250,204,21,0.4); border-left:3px solid #facc15; color:#facc15; box-shadow:0 0 14px rgba(250,204,21,0.25); transform:translateX(2px); }
+        .student-list-item .badge { background:rgba(255,255,255,0.1); padding:2px 8px; border-radius:12px; font-size:10px; }
+
+        /* ============================================================
+           SKEUOMORPHIC SKIN — layered on top of existing design.
+           Only adds shadow/gradient/border texture; never touches
+           background-color / border-color on elements that the
+           in-app Theme picker controls (body, .bg-white/5-20 cards,
+           inputs/selects/textareas, #sidebar, #main-header), so all
+           9 themes keep working exactly as before.
+           ============================================================ */
+        :root{
+            --brass-hi:#f6e3a1; --brass:#d9b25c; --brass-mid:#b8873a; --brass-dark:#7a5a22;
+            --steel-hi:#8497ad; --steel:#4a5d76; --steel-dark:#232f42;
+            --leather:#132140; --leather-mid:#1b2c4f; --leather-hi:#24365c;
+            --emerald-hi:#5fb583; --emerald:#2e8b57; --emerald-dark:#173c26;
+            --ruby-hi:#d97686; --ruby:#a83240; --ruby-dark:#5c1a22;
+        }
+
+        /* subtle leather/brushed-metal grain + vignette, blends over ANY active theme color */
+        body{ position:relative; }
+        body::before{
+            content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+            background:
+                radial-gradient(ellipse at top left, rgba(255,255,255,0.10), transparent 55%),
+                radial-gradient(ellipse at bottom right, rgba(0,0,0,0.30), transparent 60%),
+                repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 5px);
+            mix-blend-mode: overlay;
+        }
+        body > * { position:relative; z-index:1; }
+
+        /* brushed-brass scrollbar */
+        ::-webkit-scrollbar-thumb{ background:linear-gradient(180deg,var(--brass-hi),var(--brass-mid)) !important; border:1px solid rgba(0,0,0,0.4); box-shadow: inset 0 1px 0 rgba(255,255,255,0.5); }
+        ::-webkit-scrollbar-thumb:hover{ background:linear-gradient(180deg,var(--brass-hi),var(--brass-dark)) !important; }
+        ::-webkit-scrollbar-track{ background:rgba(0,0,0,0.25) !important; box-shadow: inset 0 0 4px rgba(0,0,0,0.5); }
+
+        /* raised "frosted glass on metal" cards — texture + depth only, color stays theme-controlled */
+        [class*="bg-white/5"], [class*="bg-white/10"], [class*="bg-white/15"], [class*="bg-white/20"]{
+            background-image: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02) 40%, rgba(0,0,0,0.08)) !important;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.4), 0 2px 4px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -1px 2px rgba(0,0,0,0.3) !important;
+        }
+
+        /* recessed "screen" panels (navy blue-950 blocks) */
+        [class*="bg-blue-950"]:not(button){
+            background-image: linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.05) 30%) !important;
+            box-shadow: inset 0 3px 10px rgba(0,0,0,0.65), inset 0 -1px 0 rgba(255,255,255,0.04) !important;
+        }
+
+        /* #sidebar / #main-header — raised panel edges, colors untouched (theme controls those) */
+        #sidebar{ box-shadow: 4px 0 14px rgba(0,0,0,0.35), inset -1px 0 0 rgba(255,255,255,0.06) !important; }
+        #main-header{ box-shadow: 0 4px 14px rgba(0,0,0,0.3), inset 0 -1px 0 rgba(255,255,255,0.06) !important; }
+
+        /* recessed dial-style inputs — shadow/texture only, theme JS still sets the actual colors */
+        input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea{
+            background-image: linear-gradient(180deg, rgba(0,0,0,0.28), rgba(0,0,0,0.04) 30%) !important;
+            box-shadow: inset 0 3px 6px rgba(0,0,0,0.5), inset 0 -1px 0 rgba(255,255,255,0.05) !important;
+        }
+        input:focus, select:focus, textarea:focus{
+            box-shadow: inset 0 3px 6px rgba(0,0,0,0.5), 0 0 0 3px rgba(217,178,92,0.35) !important;
+        }
+
+        /* generic button press-physics */
+        button{ transition: transform .08s ease, box-shadow .08s ease, filter .15s ease !important; }
+        button:active{ transform: translateY(1px) !important; filter:brightness(0.94); }
+
+        /* glossy colored buttons (not controlled by the theme picker, so fully opaque overrides are safe) */
+        button[class*="bg-yellow"], button[class*="from-yellow"]{
+            background-image: linear-gradient(180deg, var(--brass-hi), var(--brass-mid) 55%, var(--brass-dark)) !important;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.6), inset 0 -3px 5px rgba(0,0,0,0.25) !important;
+            border:1px solid rgba(0,0,0,0.35) !important;
+            text-shadow: 0 1px 0 rgba(255,255,255,0.35);
+        }
+        button[class*="bg-yellow"]:active, button[class*="from-yellow"]:active{ box-shadow: inset 0 3px 6px rgba(0,0,0,0.45), inset 0 -1px 0 rgba(255,255,255,0.2) !important; }
+
+        button[class*="bg-blue-6"], button[class*="bg-blue-7"]{
+            background-image: linear-gradient(180deg, var(--steel-hi), var(--steel) 55%, var(--steel-dark)) !important;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -3px 5px rgba(0,0,0,0.3) !important;
+            border:1px solid rgba(0,0,0,0.35) !important;
+        }
+        button[class*="bg-blue-950"]{
+            background-image: linear-gradient(180deg, #2c4270, #101c38) !important;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.15), inset 0 -2px 3px rgba(0,0,0,0.4) !important;
+            border:1px solid rgba(0,0,0,0.35) !important;
+        }
+        button[class*="bg-blue-6"]:active, button[class*="bg-blue-7"]:active, button[class*="bg-blue-950"]:active{ box-shadow: inset 0 3px 6px rgba(0,0,0,0.5) !important; }
+
+        button[class*="bg-green"]{
+            background-image: linear-gradient(180deg, var(--emerald-hi), var(--emerald) 55%, var(--emerald-dark)) !important;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -3px 5px rgba(0,0,0,0.3) !important;
+            border:1px solid rgba(0,0,0,0.35) !important;
+        }
+        button[class*="bg-green"]:active{ box-shadow: inset 0 3px 6px rgba(0,0,0,0.5) !important; }
+
+        button[class*="bg-red"]{
+            background-image: linear-gradient(180deg, var(--ruby-hi), var(--ruby) 55%, var(--ruby-dark)) !important;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -3px 5px rgba(0,0,0,0.3) !important;
+            border:1px solid rgba(0,0,0,0.35) !important;
+        }
+        button[class*="bg-red"]:active{ box-shadow: inset 0 3px 6px rgba(0,0,0,0.5) !important; }
+
+        button[class*="bg-pink"]{
+            background-image: linear-gradient(180deg, #e78ba8, #c24a72 55%, #7d2b48) !important;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.35) !important;
+            border:1px solid rgba(0,0,0,0.35) !important;
+        }
+
+        button[class*="bg-white/"]{
+            background-image: linear-gradient(180deg, #8f9bab, #566072 55%, #313a49) !important;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.4), inset 0 -2px 4px rgba(0,0,0,0.3) !important;
+            border:1px solid rgba(0,0,0,0.35) !important;
+        }
+        button[class*="bg-white/"]:active{ box-shadow: inset 0 3px 6px rgba(0,0,0,0.45) !important; }
+
+        /* modal boxes — leather-bound control-panel framing (not theme-controlled) */
+        .modal-box, .parent-modal-box{
+            background: linear-gradient(160deg, var(--leather-hi) 0%, var(--leather) 55%, var(--leather-mid) 100%);
+            border: 1px solid rgba(217,178,92,0.35);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.7), inset 0 0 0 6px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.06);
+            position: relative;
+        }
+        .modal-box::before, .parent-modal-box::before{
+            content:""; position:absolute; inset:9px; border:1px solid rgba(217,178,92,0.18); border-radius:16px; pointer-events:none;
+        }
+        .modal-box h3, .parent-modal-box h3{ text-shadow: 0 1px 0 rgba(0,0,0,0.6), 0 0 12px rgba(250,204,21,0.25); }
+
+        .modal-box input, .modal-box select, .parent-modal-box input, .parent-modal-box select, .parent-modal-box textarea{
+            background-image: linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.05) 30%) !important;
+            box-shadow: inset 0 3px 6px rgba(0,0,0,0.6) !important;
+        }
+
+        .modal-box .btn-save, .parent-modal-box .btn-primary{
+            background: linear-gradient(180deg, var(--brass-hi), var(--brass-mid) 55%, var(--brass-dark));
+            box-shadow: 0 5px 12px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.6), inset 0 -3px 5px rgba(0,0,0,0.25);
+            color:#2a1d05; text-shadow:0 1px 0 rgba(255,255,255,0.35); border:1px solid rgba(0,0,0,0.35);
+        }
+        .modal-box .btn-save:active, .parent-modal-box .btn-primary:active{ box-shadow: inset 0 3px 6px rgba(0,0,0,0.5); transform: translateY(1px); }
+        .modal-box .btn-cancel, .parent-modal-box .btn-secondary{
+            background: linear-gradient(180deg, #6b7686, #3c4553 55%, #232a35);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.2); border:1px solid rgba(0,0,0,0.35);
+        }
+
+        /* toast — glossy leather nameplate */
+        #toast{
+            background-image: linear-gradient(180deg, var(--leather-hi), var(--leather)) !important;
+            border: 1px solid rgba(217,178,92,0.4) !important;
+            box-shadow: 0 14px 34px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.1) !important;
+        }
+        #toast.success{ background-image: linear-gradient(180deg, var(--emerald-hi), var(--emerald-dark)) !important; }
+        #toast.error{ background-image: linear-gradient(180deg, var(--ruby-hi), var(--ruby-dark)) !important; }
+        #toast.info{ background-image: linear-gradient(180deg, var(--steel-hi), var(--steel-dark)) !important; }
+
+        /* sidebar nav — embossed brass plaques */
+        .nav-link{ transition: all .2s ease; }
+        .nav-link:hover{ box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), inset 0 -1px 2px rgba(0,0,0,0.3); }
+        .nav-link.active{
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), inset 0 -2px 4px rgba(0,0,0,0.35), 0 0 14px rgba(250,204,21,0.25) !important;
+        }
+        .student-list-item{ transition: all .2s ease; }
+        .student-list-item:hover{ box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), inset 0 -1px 2px rgba(0,0,0,0.3); }
+        .student-list-item.active{
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), inset 0 -2px 4px rgba(0,0,0,0.35), 0 0 14px rgba(250,204,21,0.2) !important;
+        }
+
+        /* portrait-frame avatars & dial-style stat icons */
+        img[class*="rounded-full"]{
+            box-shadow: 0 0 0 3px rgba(217,178,92,0.7), 0 0 0 5px rgba(0,0,0,0.4), 0 6px 14px rgba(0,0,0,0.5) !important;
+        }
+        div[class*="rounded-full"][class*="p-4"]{
+            box-shadow: inset 0 3px 6px rgba(0,0,0,0.4), inset 0 -1px 0 rgba(255,255,255,0.08), 0 3px 8px rgba(0,0,0,0.35) !important;
+            background-image: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.15), transparent 60%) !important;
+        }
+        div[class*="rounded-full"]:not([class*="p-4"]):not([class*="bg-"]) img,
+        div[style*="border-radius"] { }
+
+        /* small pill badges get a light inset so they read as inlaid tags */
+        span[class*="rounded-full"]{
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.06) !important;
+        }
+
+        /* ledger-style tables */
+        table{ border-collapse: separate !important; border-spacing:0; }
+        thead th, thead td{
+            background-image: linear-gradient(180deg, var(--brass-mid), var(--brass-dark)) !important;
+            color:#2a1d05 !important; text-shadow:0 1px 0 rgba(255,255,255,0.3);
+        }
+        tbody tr:hover{ box-shadow: inset 0 0 0 999px rgba(217,178,92,0.06); }
+
+        /* engraved headings */
+        h1, h2, h3{ text-shadow: 0 1px 0 rgba(0,0,0,0.45), 0 -1px 0 rgba(255,255,255,0.05); }
+
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-blue-950 to-blue-900 text-white font-sans overflow-hidden">
+
+    <!-- Toast -->
+    <div id="toast"></div>
+
+    <!-- ===== EDIT MODAL ===== -->
+    <div id="editModal" class="modal-overlay">
+        <div class="modal-box">
+            <h3><i class="fa-solid fa-pen-to-square"></i> Edit Student</h3>
+            <form id="editForm">
+                <input type="hidden" id="editModalId" />
+                <label>Full Name</label>
+                <input type="text" id="editModalName" required placeholder="Dela Cruz, Juan" />
+                <label>LRN</label>
+                <input type="text" id="editModalLRN" maxlength="12" pattern="[0-9]*" placeholder="e.g. 136527100123" />
+                <label>Gender</label>
+                <select id="editModalGender">
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+                <label>Grade Level</label>
+                <select id="editModalGrade">
+                    <option value="Grade 7">Grade 7</option>
+                    <option value="Grade 8">Grade 8</option>
+                    <option value="Grade 9">Grade 9</option>
+                    <option value="Grade 10">Grade 10</option>
+                </select>
+                <label>Section</label>
+                <input type="text" id="editModalSection" required placeholder="e.g. Rizal" />
+                <label>Profile Picture</label>
+                <div id="editModalPhotoPreview" class="current-photo" style="display:none;">
+                    <img id="editModalPhotoImg" src="" alt="Current Photo" />
+                    <span>Current photo</span>
+                    <button type="button" onclick="deleteCurrentPhoto()" class="text-red-400 hover:text-red-300 text-xs transition"><i class="fa-regular fa-trash-can mr-1"></i> Delete Picture</button>
+                </div>
+                <div class="file-input-wrapper">
+                    <label for="editModalPhoto"><i class="fa-solid fa-camera"></i> Choose new photo (optional)</label>
+                    <input type="file" id="editModalPhoto" accept="image/*" />
+                </div>
+                <button type="submit" class="btn-save"><i class="fa-solid fa-save mr-2"></i> Update Student</button>
+                <button type="button" class="btn-cancel" onclick="closeEditModal()"><i class="fa-solid fa-times mr-2"></i> Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== PARENT MODAL ===== -->
+    <div id="parentModal" class="parent-modal-overlay">
+        <div class="parent-modal-box">
+            <h3><i class="fa-solid fa-users"></i> Parent Notification</h3>
+            <form id="parentForm">
+                <input type="hidden" id="parentStudentId" />
+                <label>Student Name</label>
+                <input type="text" id="parentStudentName" readonly class="bg-blue-950/30" />
+                <label>Parent/Guardian Name</label>
+                <input type="text" id="parentGuardianName" required placeholder="e.g. Juan Dela Cruz Sr." />
+                <label>Violation / Concern</label>
+                <select id="parentViolation" required onchange="updateParentSuggestions()">
+                    <option value="" disabled selected>Select violation or concern</option>
+                    <option value="Failing Grades">Failing Grades</option>
+                    <option value="Frequent Absences">Frequent Absences</option>
+                    <option value="Disruptive Behavior">Disruptive Behavior</option>
+                    <option value="Disrespectful Conduct">Disrespectful Conduct</option>
+                    <option value="Bullying">Bullying</option>
+                    <option value="Cutting Classes">Cutting Classes</option>
+                    <option value="Academic Dishonesty">Academic Dishonesty</option>
+                    <option value="Property Damage">Property Damage</option>
+                    <option value="Physical Altercation">Physical Altercation</option>
+                    <option value="Theft">Theft</option>
+                    <option value="Verbal Abuse">Verbal Abuse</option>
+                    <option value="Unauthorized Use of Mobile Phone/Gadget">Unauthorized Use of Mobile Phone/Gadget</option>
+                    <option value="Bullying/LRP Concern">Bullying / Learner Rights & Protection Concern</option>
+                    <option value="Other Concern">Other Concern</option>
+                </select>
+                <label>Quick Suggestions</label>
+                <div id="parentSuggestions" class="suggestion-container">
+                    <span class="text-gray-400 text-xs">Select a violation above for suggestions</span>
+                </div>
+                <label>Letter Content</label>
+                <textarea id="parentLetterContent" required rows="5" placeholder="Type the letter content here..."></textarea>
+                <label>Action Required</label>
+                <select id="parentAction" required>
+                    <option value="" disabled selected>Select action</option>
+                    <option value="conference">📅 Schedule Parent Conference</option>
+                    <option value="acknowledgment">📝 Parent Acknowledgment / Signature</option>
+                    <option value="both">📅📝 Both Conference & Acknowledgment</option>
+                </select>
+                <div class="btn-group">
+                    <button type="submit" class="btn-primary"><i class="fa-solid fa-print mr-2"></i> Generate & Print Letter</button>
+                    <button type="button" class="btn-secondary" onclick="closeParentModal()"><i class="fa-solid fa-times mr-2"></i> Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Activation Screen -->
+    <div id="activation-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 backdrop-blur-md hidden">
+        <div class="bg-white/10 backdrop-blur-xl border border-white/20 p-10 rounded-3xl shadow-[0_8px_32px_0_rgba(0,0,0,0.5)] max-w-sm w-full text-center relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-32 h-32 bg-yellow-500/20 rounded-full blur-2xl"></div>
+            <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-blue-500/20 rounded-full blur-2xl"></div>
+            <div class="relative z-10">
+                <div class="bg-gradient-to-br from-yellow-400 to-yellow-600 text-blue-950 w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-6 shadow-lg border-4 border-slate-900/50">
+                    <i class="fa-solid fa-lock text-3xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-white mb-2 tracking-wide">System Locked</h2>
+                <p class="text-gray-300 text-sm mb-8">Please enter the activation code to access the Student Record System.</p>
+                <form id="activationForm" class="space-y-4">
+                    <div>
+                        <input type="password" id="activationCode" required placeholder="Enter Code" class="w-full bg-slate-900/50 text-white border border-white/20 rounded-xl p-4 focus:outline-none focus:ring-2 focus:ring-yellow-400 text-center tracking-[0.3em] font-mono text-lg shadow-inner" />
+                        <p id="activationError" class="text-red-400 text-xs mt-2 hidden"><i class="fa-solid fa-circle-exclamation mr-1"></i> Incorrect activation code.</p>
+                    </div>
+                    <button type="submit" class="w-full bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-400 hover:to-yellow-500 text-blue-950 font-bold rounded-xl px-5 py-4 transition-all shadow-lg transform hover:scale-[1.02]">Unlock System</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="main-app" class="flex h-screen w-full">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="w-72 bg-white/5 backdrop-blur-xl border-r border-white/10 flex flex-col h-full shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] z-20">
+            <div class="p-4 border-b border-white/10">
+                <div>
+                    <h1 id="sidebarSchoolName" class="font-bold text-gray-100 text-[13px] leading-snug uppercase break-words">SCHOOL NAME</h1>
+                    <p class="text-[11px] text-gray-400 leading-tight mt-1">Student Anecdotal Record System (SARS)</p>
+                    <p id="sidebarSchoolYear" class="text-[10px] text-yellow-400/80 font-semibold leading-tight mt-0.5">SY 2026-2027</p>
+                </div>
+            </div>
+            <nav class="flex-1 overflow-y-auto py-4 custom-scrollbar">
+                <div class="px-4 mb-2"><p class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Main</p></div>
+                <ul class="space-y-1 px-2 mb-6">
+                    <li><a href="#" data-nav="dashboard" onclick="showSection('dashboard')" class="nav-link active flex items-center px-4 py-2 text-gray-300 hover:bg-white/10 hover:text-yellow-400 rounded-lg transition-all duration-200 text-sm"><i class="fa-solid fa-border-all w-6 text-blue-400"></i> Dashboard</a></li>
+                    <li><a href="#" data-nav="students" onclick="showSection('students')" class="nav-link flex items-center px-4 py-2 text-gray-300 hover:bg-white/10 hover:text-yellow-400 rounded-lg transition-all duration-200 text-sm"><i class="fa-solid fa-users w-6 text-blue-400"></i> Students</a></li>
+                    <li><a href="#" data-nav="records" onclick="showSection('records')" class="nav-link flex items-center justify-between px-4 py-2 text-gray-300 hover:bg-white/10 hover:text-yellow-400 rounded-lg transition-all duration-200 text-sm"><div class="flex items-center"><i class="fa-solid fa-book-open w-6 text-gray-400"></i> Anecdotal Records</div><span id="record-badge" class="bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full hidden">0</span></a></li>
+                    <li><a href="#" data-nav="reports" onclick="showSection('reports')" class="nav-link flex items-center px-4 py-2 text-gray-300 hover:bg-white/10 hover:text-yellow-400 rounded-lg transition-all duration-200 text-sm"><i class="fa-solid fa-file-pdf w-6 text-blue-400"></i> Reports</a></li>
+                </ul>
+                <div class="px-4 mb-2 mt-4"><p class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Management</p></div>
+                <ul class="space-y-1 px-2 mb-4">
+                    <li><a href="#" data-nav="backup" onclick="showSection('backup')" class="nav-link flex items-center px-4 py-2 text-gray-300 hover:bg-white/10 hover:text-yellow-400 rounded-lg transition-all duration-200 text-sm"><i class="fa-solid fa-database w-6 text-gray-400"></i> Backup & Restore</a></li>
+                    <li><a href="#" data-nav="settings" onclick="showSection('settings')" class="nav-link flex items-center px-4 py-2 text-gray-300 hover:bg-white/10 hover:text-yellow-400 rounded-lg transition-all duration-200 text-sm"><i class="fa-solid fa-gear w-6 text-gray-400"></i> Settings</a></li>
+                </ul>
+            </nav>
+            <div class="p-4 border-t border-white/10 mt-auto">
+                <button onclick="lockSystem()" class="w-full flex items-center justify-center px-4 py-3 bg-white/5 hover:bg-red-500/20 text-gray-400 hover:text-red-400 rounded-xl transition-all duration-200 border border-white/5 hover:border-red-500/30 text-sm font-bold shadow-sm">
+                    <i class="fa-solid fa-lock mr-2"></i> Lock System
+                </button>
+                <div class="footer-copyright"><p>&copy; 2026 <span class="name">Rowell Quibrantos</span></p><p>All rights reserved.</p></div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col h-full relative z-10">
+            <header id="main-header" class="bg-white/5 backdrop-blur-xl border-b border-white/10 px-8 py-4 shadow-sm flex items-center justify-between">
+                <h2 id="page-title" class="text-xl font-bold text-yellow-400 tracking-wide">Dashboard</h2>
+            </header>
+
+            <div id="main-content" class="flex-1 p-8 overflow-y-auto">
+                
+                <!-- DASHBOARD -->
+                <div id="section-dashboard" class="content-section block">
+                    <div class="flex items-center justify-between mb-1">
+                        <h3 class="text-3xl font-bold text-white drop-shadow-md">Good morning, Teacher!</h3>
+                        <span id="backup-status-badge" class="text-xs font-bold px-3 py-1.5 rounded-full border"></span>
+                    </div>
+                    <p class="text-gray-300 mb-8">Here's your overview for today.</p>
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-6 mb-8">
+                        <div class="bg-white/10 backdrop-blur-lg border border-white/20 p-6 rounded-2xl shadow-lg flex items-center space-x-5">
+                            <div class="bg-yellow-500/20 text-yellow-400 p-4 rounded-full text-2xl"><i class="fa-solid fa-users"></i></div>
+                            <div><p id="total-students" class="text-4xl font-bold text-white">0</p><p class="text-sm text-gray-300">Total Students</p></div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-lg border border-white/20 p-6 rounded-2xl shadow-lg flex items-center space-x-5">
+                            <div class="bg-yellow-500/20 text-yellow-400 p-4 rounded-full text-2xl"><i class="fa-solid fa-book"></i></div>
+                            <div><p id="total-records" class="text-4xl font-bold text-white">0</p><p class="text-sm text-gray-300">Total Records</p></div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-lg border border-white/20 p-6 rounded-2xl shadow-lg flex items-center space-x-5">
+                            <div class="bg-blue-500/20 text-blue-400 p-4 rounded-full text-2xl"><i class="fa-solid fa-file-signature"></i></div>
+                            <div><p id="total-parent-notifications" class="text-4xl font-bold text-white">0</p><p class="text-sm text-gray-300">Parent Notifications</p></div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-lg border border-white/20 p-6 rounded-2xl shadow-lg flex items-center space-x-5">
+                            <div class="bg-red-500/20 text-red-400 p-4 rounded-full text-2xl"><i class="fa-solid fa-hourglass-half"></i></div>
+                            <div><p id="pending-acknowledgment" class="text-4xl font-bold text-white">0</p><p class="text-sm text-gray-300">Pending Acknowledgment</p></div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-lg border border-white/20 p-6 rounded-2xl shadow-lg flex items-center space-x-5">
+                            <div class="bg-green-500/20 text-green-400 p-4 rounded-full text-2xl"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                            <div><p id="last-backup" class="text-lg font-bold text-white leading-tight">Never</p><p class="text-sm text-gray-300">Last Backup</p></div>
+                        </div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-lg border border-white/20 p-6 rounded-2xl shadow-lg">
+                        <h4 class="text-lg font-bold text-yellow-400 mb-4"><i class="fa-solid fa-list-check mr-2"></i> Recent Activities</h4>
+                        <div id="recent-activities" class="space-y-2"><p class="text-gray-400 text-sm italic">No recent activity yet.</p></div>
+                    </div>
+                </div>
+
+                <!-- STUDENTS -->
+                <div id="section-students" class="content-section hidden">
+                    <div class="bg-white/10 backdrop-blur-lg border border-white/20 p-6 rounded-2xl shadow-lg mb-6">
+                        <div class="flex items-center justify-between flex-wrap gap-4">
+                            <div><h3 class="text-lg font-bold text-yellow-400"><i class="fa-solid fa-file-excel mr-2"></i>Import Students</h3><p class="text-gray-300 text-sm mt-1">Bulk add students from Excel. Use sheet names as sections or include a "Section" column.</p></div>
+                            <button onclick="downloadImportTemplate()" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-bold rounded-lg px-4 py-2.5 transition shadow-sm whitespace-nowrap"><i class="fa-solid fa-download mr-2"></i>Download Template</button>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4 items-end">
+                            <div class="md:col-span-2"><label class="block text-sm font-medium text-gray-200 mb-1">Excel File</label><input type="file" id="importExcelInput" accept=".xlsx,.xls,.csv" class="w-full text-sm text-gray-300 file:mr-4 file:py-2 file:px-4 file:border-0 file:text-sm file:font-bold file:bg-yellow-500 file:text-blue-950 hover:file:bg-yellow-600 cursor-pointer" /></div>
+                            <div><button onclick="importStudentsExcel()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg px-4 py-2.5 text-sm transition shadow-md"><i class="fa-solid fa-file-import mr-2"></i>Import Students</button></div>
+                        </div>
+                        <p id="importSummary" class="text-sm text-gray-300 mt-3 hidden"></p>
+                    </div>
+
+                    <div class="flex flex-col gap-6">
+                        <div class="flex items-center justify-between flex-wrap gap-3">
+                            <div class="flex items-center gap-4">
+                                <button onclick="toggleAddStudent()" id="toggleAddBtn" class="bg-yellow-500 hover:bg-yellow-600 text-blue-950 font-bold rounded-lg px-5 py-2.5 text-sm transition shadow-md flex items-center gap-2"><i class="fa-solid fa-plus"></i> Add Student</button>
+                                <span id="student-count-text" class="text-sm text-gray-400">0 students</span>
+                            </div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <div class="relative">
+                                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                                    <input type="text" id="masterlistSearchInput" oninput="loadStudentsToCards()" placeholder="Search name or LRN..." class="bg-blue-950/50 text-white border border-white/20 rounded-lg pl-8 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400 w-48" />
+                                </div>
+                                <label class="text-xs text-gray-400 font-medium">Filter:</label>
+                                <select id="masterlistGradeFilter" onchange="loadStudentsToCards()" class="bg-blue-950/50 text-white border border-white/20 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                                    <option value="">All Grades</option>
+                                    <option value="Grade 7">Grade 7</option>
+                                    <option value="Grade 8">Grade 8</option>
+                                    <option value="Grade 9">Grade 9</option>
+                                    <option value="Grade 10">Grade 10</option>
+                                </select>
+                                <select id="masterlistSectionFilter" onchange="loadStudentsToCards()" class="bg-blue-950/50 text-white border border-white/20 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400"><option value="">All Sections</option></select>
+                            </div>
+                        </div>
+
+                        <!-- Add Student Slide Panel -->
+                        <div id="addStudentPanel" class="slide-panel">
+                            <div class="bg-white/10 backdrop-blur-lg border border-white/20 p-6 rounded-2xl shadow-lg">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h3 id="formTitle" class="text-xl font-bold text-yellow-400"><i class="fa-solid fa-user-plus mr-2"></i> Add Student</h3>
+                                    <button onclick="toggleAddStudent()" class="text-gray-400 hover:text-white transition text-xl">&times;</button>
+                                </div>
+                                <form id="studentForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <input type="hidden" id="editStudentId" value="" />
+                                    <div><label class="block text-sm font-medium text-gray-200 mb-1">Full Name</label><input type="text" id="studentName" required placeholder="Dela Cruz, Juan" class="w-full bg-blue-950/50 text-white border border-white/20 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-yellow-400" /></div>
+                                    <div><label class="block text-sm font-medium text-gray-200 mb-1">LRN</label><input type="text" id="studentLRN" maxlength="12" pattern="[0-9]*" placeholder="e.g. 136527100123" class="w-full bg-blue-950/50 text-white border border-white/20 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-yellow-400 font-mono" /></div>
+                                    <div class="md:col-span-2"><label class="block text-sm font-medium text-gray-200 mb-1">Profile Picture</label><input type="file" id="studentPhoto" accept="image/*" class="w-full bg-blue-950/50 text-gray-300 border border-white/20 rounded-lg text-sm file:mr-4 file:py-2.5 file:px-4 file:border-0 file:text-sm file:font-bold file:bg-yellow-500 file:text-blue-950 hover:file:bg-yellow-600 cursor-pointer" /></div>
+                                    <div><label class="block text-sm font-medium text-gray-200 mb-1">Gender</label><select id="studentGender" required class="w-full bg-blue-950/50 text-white border border-white/20 rounded-lg p-2.5 focus:outline-none"><option value="Male">Male</option><option value="Female">Female</option></select></div>
+                                    <div><label class="block text-sm font-medium text-gray-200 mb-1">Grade Level</label><select id="studentGrade" required class="w-full bg-blue-950/50 text-white border border-white/20 rounded-lg p-2.5 focus:outline-none"><option value="Grade 7">Grade 7</option><option value="Grade 8">Grade 8</option><option value="Grade 9">Grade 9</option><option value="Grade 10">Grade 10</option></select></div>
+                                    <div class="md:col-span-2"><label class="block text-sm font-medium text-gray-200 mb-1">Section</label><input type="text" id="studentSection" required placeholder="e.g. Rizal" class="w-full bg-blue-950/50 text-white border border-white/20 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-yellow-400" /></div>
+                                    <div class="md:col-span-2 flex gap-3">
+                                        <button type="submit" id="studentSubmitBtn" class="flex-1 bg-yellow-500 hover:bg-yellow-600 text-blue-950 font-bold rounded-lg px-5 py-3 transition-colors shadow-lg">Save Student</button>
+                                        <button type="button" id="cancelEditBtn" onclick="cancelEdit()" class="hidden flex-1 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold rounded-lg px-5 py-3 transition-colors shadow-lg">Cancel Edit</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Masterlist -->
+                        <div>
+                            <h3 class="text-xl font-bold text-white leading-tight mb-4">Student Masterlist</h3>
+                            <div id="studentsCardContainer" class="space-y-6"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RECORDS -->
+                <div id="section-records" class="content-section hidden">
+                    <!-- Filters and Header -->
+                    <div class="bg-white/10 backdrop-blur-lg border border-white/20 p-4 rounded-2xl shadow-lg mb-4">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <button onclick="showSection('students')" class="bg-blue-950 hover:bg-blue-900 text-white px-4 py-2 rounded-lg border border-white/20 transition shadow-md flex items-center text-sm">
+                                <i class="fa-solid fa-arrow-left mr-2 text-yellow-400"></i> Back
+                            </button>
+                            <div class="flex items-center gap-2">
+                                <label class="text-xs text-gray-400 font-medium">Grade:</label>
+                                <select id="recordsGradeFilter" onchange="loadRecordsStudentList()" class="bg-blue-950/50 text-white border border-white/20 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                                    <option value="">All Grades</option>
+                                    <option value="Grade 7">Grade 7</option>
+                                    <option value="Grade 8">Grade 8</option>
+                                    <option value="Grade 9">Grade 9</option>
+                                    <option value="Grade 10">Grade 10</option>
+                                </select>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <label class="text-xs text-gray-400 font-medium">Section:</label>
+                                <select id="recordsSectionFilter" onchange="loadRecordsStudentList()" class="bg-blue-950/50 text-white border border-white/20 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                                    <option value="">All Sections</option>
+                                </select>
+                            </div>
+                            <div class="flex-1"></div>
+                            <button onclick="triggerPrint()" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg border border-green-500 transition shadow-md flex items-center text-sm">
+                                <i class="fa-solid fa-print mr-2"></i> Print PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Main Records Layout -->
+                    <div class="flex flex-col lg:flex-row gap-4">
+                        <!-- LEFT: Student List -->
+                        <div class="lg:w-1/4 bg-white/10 backdrop-blur-lg border border-white/20 p-4 rounded-2xl shadow-lg h-[calc(100vh-300px)] overflow-y-auto">
+                            <h4 class="text-sm font-bold text-yellow-400 mb-3 flex items-center justify-between">
+                                <span><i class="fa-solid fa-users mr-2"></i> Students</span>
+                                <span id="records-student-count" class="text-xs text-gray-400 bg-white/10 px-2 py-1 rounded-full">0</span>
+                            </h4>
+                            <div id="recordsStudentList" class="space-y-1">
+                                <p class="text-gray-400 text-sm italic">No students found</p>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT: Record Form & History -->
+                        <div class="lg:w-3/4 flex flex-col gap-4">
+                            <!-- History Tabs -->
+                            <div class="bg-white/10 backdrop-blur-lg border border-white/20 p-4 rounded-2xl shadow-lg flex-1">
+                                <div class="flex items-center gap-4 border-b border-white/10 pb-2 mb-3">
+                                    <button onclick="switchRecordTab('anecdotal')" id="tab-anecdotal-btn" class="text-sm font-bold text-yellow-400 px-3 py-1 border-b-2 border-yellow-400 transition">📋 Anecdotal Records</button>
+                                    <button onclick="switchRecordTab('parent')" id="tab-parent-btn" class="text-sm font-bold text-gray-400 hover:text-yellow-400 px-3 py-1 border-b-2 border-transparent transition">📨 Parent Notifications <span id="parent-notif-count" class="bg-blue-500/30 text-white text-xs px-2 py-0.5 rounded-full hidden">0</span></button>
+                                </div>
+                                
+                                <!-- Anecdotal Tab -->
+                                <div id="tab-anecdotal" class="record-tab">
+                                    <div class="overflow-y-auto rounded-lg" style="max-height:300px;">
+                                        <table class="w-full text-left border-collapse">
+                                            <thead class="bg-blue-950/60 sticky top-0">
+                                                <tr>
+                                                    <th class="p-2 text-xs font-semibold text-yellow-400 border-b border-white/10">Date</th>
+                                                    <th class="p-2 text-xs font-semibold text-yellow-400 border-b border-white/10">Category</th>
+                                                    <th class="p-2 text-xs font-semibold text-yellow-400 border-b border-white/10">Details</th>
+                                                    <th class="p-2 text-xs font-semibold text-yellow-400 border-b border-white/10 text-center">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="historyTableBody">
+                                                <tr><td colspan="4" class="p-4 text-center text-gray-400 text-sm italic">Select a student to view records</td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                
+                                <!-- Parent Notifications Tab -->
+                                <div id="tab-parent" class="record-tab hidden">
+                                    <div class="overflow-y-auto rounded-lg" style="max-height:300px;">
+                                        <table class="w-full text-left border-collapse">
+                                            <thead class="bg-blue-950/60 sticky top-0">
+                                                <tr>
+                                                    <th class="p-2 text-xs font-semibold text-yellow-400 border-b border-white/10">Date</th>
+                                                    <th class="p-2 text-xs font-semibold text-yellow-400 border-b border-white/10">Guardian</th>
+                                                    <th class="p-2 text-xs font-semibold text-yellow-400 border-b border-white/10">Violation</th>
+                                                    <th class="p-2 text-xs font-semibold text-yellow-400 border-b border-white/10">Action</th>
+                                                    <th class="p-2 text-xs font-semibold text-yellow-400 border-b border-white/10">Status</th>
+                                                    <th class="p-2 text-xs font-semibold text-yellow-400 border-b border-white/10 text-center">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="parentNotifTableBody">
+                                                <tr><td colspan="6" class="p-4 text-center text-gray-400 text-sm italic">No parent notifications for this student</td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Record Form -->
+                            <div id="recordFormContainer" class="bg-white/10 backdrop-blur-lg border border-white/20 p-4 rounded-2xl shadow-lg">
+                                <h4 class="text-sm font-bold text-yellow-400 mb-3"><i class="fa-solid fa-plus-circle mr-2"></i> Add New Record</h4>
+                                <form id="recordForm" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                    <input type="hidden" id="recordStudentId" value="" />
+                                    <div>
+                                        <label class="block text-xs font-medium text-gray-200 mb-1">Date</label>
+                                        <input type="date" id="recordDate" required class="w-full bg-blue-950/50 text-white border border-white/20 rounded-lg p-2 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400" />
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-medium text-gray-200 mb-1">Category</label>
+                                        <select id="recordCategory" onchange="updateSubCategories()" required class="w-full bg-blue-950/50 text-white border border-white/20 rounded-lg p-2 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                                            <option value="" disabled selected>Select Category</option>
+                                            <option value="Academic">Academic</option>
+                                            <option value="Behavior">Behavior</option>
+                                            <option value="Attendance">Attendance</option>
+                                            <option value="Guidance">Guidance</option>
+                                            <option value="Positive Observation">Positive Observation</option>
+                                            <option value="Incident Report">Incident Report</option>
+                                            <option value="Learner Rights & Protection (LRP)">Learner Rights & Protection (LRP)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-medium text-gray-200 mb-1">Sub-Category</label>
+                                        <select id="recordSubCategory" onchange="updateSuggestions()" required class="w-full bg-blue-950/50 text-white border border-white/20 rounded-lg p-2 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                                            <option value="" disabled selected>Select Category First</option>
+                                        </select>
+                                    </div>
+                                    <div id="detailsSuggestions" class="md:col-span-3 hidden">
+                                        <label class="block text-xs font-medium text-gray-200 mb-1.5"><i class="fa-solid fa-wand-magic-sparkles mr-1 text-yellow-400"></i>Quick Suggestions <span class="text-gray-400 font-normal">(click to use)</span></label>
+                                        <div id="detailsSuggestionsList" class="flex flex-wrap gap-2"></div>
+                                    </div>
+                                    <div class="md:col-span-3">
+                                        <label class="block text-xs font-medium text-gray-200 mb-1">Details</label>
+                                        <textarea id="recordDetails" rows="2" required placeholder="Write details..." class="w-full bg-blue-950/50 text-white border border-white/20 rounded-lg p-2 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400"></textarea>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-medium text-gray-200 mb-1">Referred To</label>
+                                        <select id="recordReferredTo" class="w-full bg-blue-950/50 text-white border border-white/20 rounded-lg p-2 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                                            <option value="">Not Referred / N/A</option>
+                                            <option value="Guidance Counselor">Guidance Counselor</option>
+                                            <option value="Child Protection Committee">Child Protection Committee</option>
+                                            <option value="School Head / Principal">School Head / Principal</option>
+                                            <option value="SDO LRP Focal Person">SDO LRP Focal Person</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-medium text-gray-200 mb-1">Case Status</label>
+                                        <select id="recordCaseStatus" class="w-full bg-blue-950/50 text-white border border-white/20 rounded-lg p-2 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                                            <option value="">N/A</option>
+                                            <option value="Open">Open</option>
+                                            <option value="Ongoing">Ongoing</option>
+                                            <option value="Resolved">Resolved</option>
+                                        </select>
+                                    </div>
+                                    <div class="flex items-end pb-1.5">
+                                        <label class="flex items-center gap-2 text-xs font-medium text-gray-200 cursor-pointer select-none">
+                                            <input type="checkbox" id="recordConfidential" class="w-4 h-4 rounded accent-yellow-500" />
+                                            <i class="fa-solid fa-lock text-yellow-400"></i> Mark as Confidential (LRP-sensitive)
+                                        </label>
+                                    </div>
+                                    <div class="md:col-span-3">
+                                        <button type="submit" class="w-full bg-yellow-500 hover:bg-yellow-600 text-blue-950 font-bold rounded-lg px-4 py-2 text-sm transition-colors shadow-lg">
+                                            <i class="fa-solid fa-save mr-2"></i> Save Record
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- REPORTS -->
+                <div id="section-reports" class="content-section hidden">
+                    <h3 class="text-2xl font-bold text-white mb-1">Reports</h3>
+                    <p class="text-gray-300 mb-6">Generate, preview, and print official anecdotal record reports.</p>
+
+                    <!-- Parent Report Section -->
+                    <div class="mb-6 bg-white/10 backdrop-blur-lg border border-white/20 p-6 rounded-2xl shadow-lg">
+                        <h4 class="text-lg font-bold text-yellow-400 mb-4"><i class="fa-solid fa-file-signature mr-2"></i>Parent Notification / Conference Letter</h4>
+                        <p class="text-gray-300 text-sm mb-4">Generate a letter for parents regarding student violations, concerns, or achievements.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-200 mb-1">Select Student</label>
+                                <select id="parentReportStudent" class="w-full bg-blue-950/50 text-white border border-white/20 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                                    <option value="" disabled selected>-- Select Student --</option>
+                                </select>
+                            </div>
+                            <div class="flex items-end">
+                                <button onclick="openParentModal()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg px-4 py-2.5 text-sm transition shadow-md"><i class="fa-solid fa-file-pen mr-2"></i>Create Parent Letter</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="bg-white/10 backdrop-blur-lg border border-white/20 p-6 rounded-2xl shadow-lg">
+                            <h4 class="text-lg font-bold text-yellow-400 mb-4"><i class="fa-solid fa-user mr-2"></i>Single Student Report</h4>
+                            <label class="block text-sm font-medium text-gray-200 mb-1">Select Student</label>
+                            <select id="reportStudentSelect" class="w-full bg-blue-950/50 text-white border border-white/20 rounded-lg p-2.5 mb-4 focus:outline-none focus:ring-2 focus:ring-yellow-400"><option value="" disabled selected>-- Select Student --</option></select>
+                            <div class="grid grid-cols-1 gap-2">
+                                <button onclick="reportSingleStudent('download')" class="bg-yellow-500 hover:bg-yellow-600 text-blue-950 font-bold rounded-lg px-4 py-2.5 text-sm transition shadow-md"><i class="fa-solid fa-download mr-2"></i>Download PDF</button>
+                                <button onclick="reportSingleStudent('preview')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg px-4 py-2.5 text-sm transition shadow-md"><i class="fa-solid fa-eye mr-2"></i>Preview PDF</button>
+                                <button onclick="reportSingleStudent('print')" class="bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg px-4 py-2.5 text-sm transition shadow-md"><i class="fa-solid fa-print mr-2"></i>Direct Print</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white/10 backdrop-blur-lg border border-white/20 p-6 rounded-2xl shadow-lg">
+                            <h4 class="text-lg font-bold text-yellow-400 mb-4"><i class="fa-solid fa-users mr-2"></i>Print by Grade / Section</h4>
+                            <label class="block text-sm font-medium text-gray-200 mb-1">Grade Level</label>
+                            <select id="reportGradeSelect" class="w-full bg-blue-950/50 text-white border border-white/20 rounded-lg p-2.5 mb-3 focus:outline-none focus:ring-2 focus:ring-yellow-400"><option value="">All Grades</option><option value="Grade 7">Grade 7</option><option value="Grade 8">Grade 8</option><option value="Grade 9">Grade 9</option><option value="Grade 10">Grade 10</option></select>
+                            <label class="block text-sm font-medium text-gray-200 mb-1">Section <span class="text-gray-400 text-xs font-normal">(optional)</span></label>
+                            <input type="text" id="reportSectionInput" placeholder="e.g. Rizal" class="w-full bg-blue-950/50 text-white border border-white/20 rounded-lg p-2.5 mb-4 focus:outline-none focus:ring-2 focus:ring-yellow-400" />
+                            <div class="grid grid-cols-1 gap-2"><button onclick="reportByGradeSection()" class="bg-yellow-500 hover:bg-yellow-600 text-blue-950 font-bold rounded-lg px-4 py-2.5 text-sm transition shadow-md"><i class="fa-solid fa-file-export mr-2"></i>Generate Combined PDF</button></div>
+                        </div>
+
+                        <div class="bg-white/10 backdrop-blur-lg border border-white/20 p-6 rounded-2xl shadow-lg">
+                            <h4 class="text-lg font-bold text-yellow-400 mb-4"><i class="fa-solid fa-layer-group mr-2"></i>All Students</h4>
+                            <p class="text-gray-300 text-sm mb-4">Generates one combined PDF with every student's anecdotal record.</p>
+                            <div class="grid grid-cols-1 gap-2"><button onclick="printAllStudents()" class="bg-yellow-500 hover:bg-yellow-600 text-blue-950 font-bold rounded-lg px-4 py-2.5 text-sm transition shadow-md"><i class="fa-solid fa-print mr-2"></i>Print All Students</button></div>
+                        </div>
+
+                        <div class="bg-white/10 backdrop-blur-lg border border-white/20 p-6 rounded-2xl shadow-lg">
+                            <h4 class="text-lg font-bold text-yellow-400 mb-4"><i class="fa-solid fa-file-excel mr-2"></i>Excel Log Export</h4>
+                            <p class="text-gray-300 text-sm mb-4">Export the complete anecdotal record log (all students) to Excel — useful for Division-level LRP/SF reporting. Confidential entries are flagged, not hidden, in this export.</p>
+                            <div class="grid grid-cols-1 gap-2"><button onclick="exportRecordsExcel()" class="bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg px-4 py-2.5 text-sm transition shadow-md"><i class="fa-solid fa-file-excel mr-2"></i>Export Full Log to Excel</button></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BACKUP -->
+                <div id="section-backup" class="content-section hidden">
+                    <h3 class="text-2xl font-bold text-white mb-1">Backup & Restore</h3>
+                    <p class="text-gray-300 mb-6">This app is 100% offline — backup regularly to prevent data loss.</p>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                        <div class="bg-white/10 backdrop-blur-lg border border-white/20 p-6 rounded-2xl shadow-lg">
+                            <h4 class="text-lg font-bold text-yellow-400 mb-4"><i class="fa-solid fa-cloud-arrow-down mr-2"></i>Backup Database</h4>
+                            <p class="text-gray-300 text-sm mb-4">Download the entire database as a .json file.</p>
+                            <button onclick="backupDatabase()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg px-4 py-3 text-sm transition shadow-md"><i class="fa-solid fa-download mr-2"></i>Backup Now</button>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-lg border border-white/20 p-6 rounded-2xl shadow-lg">
+                            <h4 class="text-lg font-bold text-yellow-400 mb-4"><i class="fa-solid fa-cloud-arrow-up mr-2"></i>Restore Database</h4>
+                            <p class="text-gray-300 text-sm mb-4">Upload a previous .json backup file. <span class="text-red-400 font-bold">This will replace all current data.</span></p>
+                            <input type="file" id="restoreFileInput" accept="application/json" class="w-full text-sm text-gray-300 file:mr-4 file:py-2 file:px-4 file:border-0 file:text-sm file:font-bold file:bg-yellow-500 file:text-blue-950 hover:file:bg-yellow-600 cursor-pointer mb-3" />
+                            <button onclick="restoreDatabase()" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg px-4 py-3 text-sm transition shadow-md"><i class="fa-solid fa-triangle-exclamation mr-2"></i>Restore Now</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                        <div class="bg-white/10 backdrop-blur-lg border border-white/20 p-6 rounded-2xl shadow-lg">
+                            <h4 class="text-lg font-bold text-yellow-400 mb-4"><i class="fa-solid fa-file-csv mr-2"></i>Export CSV</h4>
+                            <p class="text-gray-300 text-sm mb-4">Export Student Masterlist as .csv for Excel or Google Sheets.</p>
+                            <button onclick="exportStudentsCSV()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg px-4 py-3 text-sm transition shadow-md"><i class="fa-solid fa-file-csv mr-2"></i>Export Students CSV</button>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-lg border border-white/20 p-6 rounded-2xl shadow-lg">
+                            <h4 class="text-lg font-bold text-yellow-400 mb-4"><i class="fa-solid fa-file-code mr-2"></i>Export JSON</h4>
+                            <p class="text-gray-300 text-sm mb-4">Export anecdotal records as .json.</p>
+                            <button onclick="exportRecordsJSON()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg px-4 py-3 text-sm transition shadow-md"><i class="fa-solid fa-file-code mr-2"></i>Export Records JSON</button>
+                        </div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-lg border border-white/20 p-6 rounded-2xl shadow-lg">
+                        <h4 class="text-lg font-bold text-yellow-400 mb-4"><i class="fa-solid fa-clock-rotate-left mr-2"></i>Backup History</h4>
+                        <div class="overflow-y-auto rounded-lg border border-white/10" style="max-height:260px;">
+                            <table class="w-full text-left border-collapse">
+                                <thead class="bg-blue-950/60 sticky top-0"><tr><th class="p-3 text-sm font-semibold text-yellow-400 border-b border-white/10">Date & Time</th><th class="p-3 text-sm font-semibold text-yellow-400 border-b border-white/10">Type</th><th class="p-3 text-sm font-semibold text-yellow-400 border-b border-white/10">Students</th><th class="p-3 text-sm font-semibold text-yellow-400 border-b border-white/10">Records</th></tr></thead>
+                                <tbody id="backupHistoryBody"><tr><td colspan="4" class="p-4 text-center text-gray-400 italic bg-white/5">No backups yet.</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SETTINGS -->
+                <div id="section-settings" class="content-section hidden">
+                    <div class="bg-white/10 backdrop-blur-lg border border-white/20 p-8 rounded-2xl shadow-lg max-w-2xl mx-auto">
+                        <h3 class="text-2xl font-bold text-yellow-400 mb-2"><i class="fa-solid fa-gear mr-2"></i> System Settings</h3>
+                        <p class="text-gray-300 mb-6">Complete this information — used on every PDF Report.</p>
+                        <form id="settingsForm" class="space-y-6">
+                            <div class="bg-blue-950/50 p-5 rounded-xl border border-white/10 space-y-4">
+                                <h4 class="text-sm font-bold text-yellow-400 uppercase tracking-wide"><i class="fa-solid fa-school mr-2"></i>School Information</h4>
+                                <div><label class="block text-sm font-medium text-gray-200 mb-1">School Name</label><input type="text" id="setSchoolName" placeholder="Maharlika National High School" class="w-full bg-blue-950/70 text-white border border-white/20 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-yellow-400" /></div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div><label class="block text-sm font-medium text-gray-200 mb-1">Division</label><input type="text" id="setDivision" placeholder="Nueva Ecija" class="w-full bg-blue-950/70 text-white border border-white/20 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-yellow-400" /></div>
+                                    <div><label class="block text-sm font-medium text-gray-200 mb-1">Region</label><input type="text" id="setRegion" placeholder="Region III" class="w-full bg-blue-950/70 text-white border border-white/20 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-yellow-400" /></div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div><label class="block text-sm font-medium text-gray-200 mb-1">Adviser Name</label><input type="text" id="setAdviserName" placeholder="e.g. Juan Dela Cruz" class="w-full bg-blue-950/70 text-white border border-white/20 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-yellow-400" /></div>
+                                    <div><label class="block text-sm font-medium text-gray-200 mb-1">Principal Name</label><input type="text" id="setPrincipalName" placeholder="e.g. Juan Dela Cruz" class="w-full bg-blue-950/70 text-white border border-white/20 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-yellow-400" /></div>
+                                </div>
+                                <div><label class="block text-sm font-medium text-gray-200 mb-1">School Year</label><input type="text" id="setSchoolYear" placeholder="2026-2027" class="w-full bg-blue-950/70 text-white border border-white/20 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-yellow-400" /></div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="bg-blue-950/50 p-5 rounded-xl border border-white/10 text-center flex flex-col items-center">
+                                    <label class="block text-sm font-bold text-gray-200 mb-3">DepEd Logo</label>
+                                    <img id="previewDeped" src="" class="h-28 w-28 object-contain mb-4 bg-white/10 rounded-lg border border-white/20 p-2 hidden" />
+                                    <input type="file" id="depedLogoInput" accept="image/*" class="w-full text-sm text-gray-300 file:mr-4 file:py-2 file:px-4 file:border-0 file:text-sm file:font-bold file:bg-yellow-500 file:text-blue-950 hover:file:bg-yellow-600 cursor-pointer" />
+                                    <button type="button" onclick="removeLogo('depedLogoInput','previewDeped')" class="mt-2 text-xs text-red-400 hover:text-red-300 transition"><i class="fa-regular fa-trash-can mr-1"></i> Delete Logo</button>
+                                    <p class="text-xs text-gray-400 mt-3 italic">📌 This logo will appear on printed student records and parent letters.</p>
+                                </div>
+                                <div class="bg-blue-950/50 p-5 rounded-xl border border-white/10 text-center flex flex-col items-center">
+                                    <label class="block text-sm font-bold text-gray-200 mb-3">School Logo</label>
+                                    <img id="previewSchool" src="" class="h-28 w-28 object-contain mb-4 bg-white/10 rounded-lg border border-white/20 p-2 hidden" />
+                                    <input type="file" id="schoolLogoInput" accept="image/*" class="w-full text-sm text-gray-300 file:mr-4 file:py-2 file:px-4 file:border-0 file:text-sm file:font-bold file:bg-yellow-500 file:text-blue-950 hover:file:bg-yellow-600 cursor-pointer" />
+                                    <button type="button" onclick="removeLogo('schoolLogoInput','previewSchool')" class="mt-2 text-xs text-red-400 hover:text-red-300 transition"><i class="fa-regular fa-trash-can mr-1"></i> Delete Logo</button>
+                                    <p class="text-xs text-gray-400 mt-3 italic">📌 This logo will appear on printed student records and parent letters.</p>
+                                </div>
+                            </div>
+                            <div class="bg-blue-950/50 p-5 rounded-xl border border-white/10 space-y-4">
+                                <h4 class="text-sm font-bold text-yellow-400 uppercase tracking-wide"><i class="fa-solid fa-palette mr-2"></i>Theme</h4>
+                                <div><label class="block text-sm font-medium text-gray-200 mb-1">Select Theme</label><select id="setTheme" onchange="previewTheme(this.value)" class="w-full bg-blue-950/70 text-white border border-white/20 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-yellow-400"><option value="royal-iris">Royal Iris</option><option value="champagne">Champagne</option><option value="time-space">Time and Space</option><option value="nocturne">Nocturne</option><option value="ultraviolet">Ultraviolet</option><option value="porcelain">Porcelain</option><option value="navy-gold" selected>Navy and Gold</option><option value="forest">Forest</option><option value="maroon">Maroon</option></select></div>
+                            </div>
+                            <button type="submit" id="saveSettingsBtn" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg px-5 py-3 transition-colors shadow-lg mt-4"><i class="fa-solid fa-save mr-2"></i> Save Settings</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // ==========================================
+        // TOAST
+        // ==========================================
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = '';
+            toast.classList.add('toast', type);
+            void toast.offsetWidth;
+            toast.classList.add('show');
+            if (window.toastTimeout) clearTimeout(window.toastTimeout);
+            window.toastTimeout = setTimeout(() => toast.classList.remove('show'), 4000);
+        }
+
+        // ==========================================
+        // EDIT MODAL
+        // ==========================================
+        let currentEditPhotoData = null;
+        let currentEditPhotoDeleted = false;
+        function openEditModal(student) {
+            document.getElementById('editModalId').value = student.id;
+            document.getElementById('editModalName').value = student.name;
+            document.getElementById('editModalLRN').value = student.lrn || '';
+            document.getElementById('editModalGender').value = student.gender || 'Male';
+            document.getElementById('editModalGrade').value = student.grade;
+            document.getElementById('editModalSection').value = student.section;
+            const previewDiv = document.getElementById('editModalPhotoPreview');
+            const img = document.getElementById('editModalPhotoImg');
+            currentEditPhotoDeleted = false;
+            if (student.photo) { img.src = student.photo; previewDiv.style.display = 'flex'; currentEditPhotoData = student.photo; } 
+            else { previewDiv.style.display = 'none'; currentEditPhotoData = null; }
+            document.getElementById('editModalPhoto').value = '';
+            document.getElementById('editModal').classList.add('active');
+        }
+        function closeEditModal() { document.getElementById('editModal').classList.remove('active'); currentEditPhotoData = null; currentEditPhotoDeleted = false; }
+        function deleteCurrentPhoto() {
+            document.getElementById('editModalPhotoImg').src = '';
+            document.getElementById('editModalPhoto').value = '';
+            document.getElementById('editModalPhotoPreview').style.display = 'none';
+            currentEditPhotoData = null;
+            currentEditPhotoDeleted = true;
+        }
+        document.getElementById('editModal').addEventListener('click', function(e) { if (e.target === this) closeEditModal(); });
+        document.getElementById('editModalPhoto').addEventListener('change', function(e) {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    const img = document.getElementById('editModalPhotoImg');
+                    img.src = ev.target.result;
+                    document.getElementById('editModalPhotoPreview').style.display = 'flex';
+                    currentEditPhotoData = ev.target.result;
+                    currentEditPhotoDeleted = false;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        document.getElementById('editForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const id = parseInt(document.getElementById('editModalId').value);
+            const name = document.getElementById('editModalName').value;
+            const lrn = document.getElementById('editModalLRN').value.trim();
+            if (lrn && !/^\d{12}$/.test(lrn)) {
+                showToast('LRN must be exactly 12 digits', 'error');
+                return;
+            }
+            const gender = document.getElementById('editModalGender').value;
+            const grade = document.getElementById('editModalGrade').value;
+            const section = document.getElementById('editModalSection').value;
+            const updateData = { name, lrn, gender, grade, section };
+            if (currentEditPhotoDeleted) updateData.photo = null;
+            else if (currentEditPhotoData) updateData.photo = currentEditPhotoData;
+            await db.students.update(id, updateData);
+            showToast('✅ Student updated successfully!', 'success');
+            closeEditModal();
+            updateDashboard();
+            loadStudentsToDropdown();
+            loadStudentsToCards();
+            loadParentReportStudents();
+            loadRecordsStudentList();
+        });
+
+        // ==========================================
+        // TOGGLE ADD STUDENT
+        // ==========================================
+        let isPanelOpen = false;
+        function toggleAddStudent() {
+            const panel = document.getElementById('addStudentPanel');
+            const btn = document.getElementById('toggleAddBtn');
+            isPanelOpen = !isPanelOpen;
+            if (isPanelOpen) { panel.classList.add('open'); btn.innerHTML = '<i class="fa-solid fa-minus"></i> Close Form'; btn.classList.remove('bg-yellow-500','hover:bg-yellow-600'); btn.classList.add('bg-red-500','hover:bg-red-600'); } 
+            else { panel.classList.remove('open'); btn.innerHTML = '<i class="fa-solid fa-plus"></i> Add Student'; btn.classList.remove('bg-red-500','hover:bg-red-600'); btn.classList.add('bg-yellow-500','hover:bg-yellow-600'); cancelEdit(); }
+        }
+        function cancelEdit() {
+            document.getElementById('editStudentId').value = '';
+            document.getElementById('studentForm').reset();
+            document.getElementById('formTitle').innerHTML = '<i class="fa-solid fa-user-plus mr-2"></i> Add Student';
+            document.getElementById('studentSubmitBtn').innerText = 'Save Student';
+            document.getElementById('cancelEditBtn').classList.add('hidden');
+            if (isPanelOpen) toggleAddStudent();
+        }
+
+        // ==========================================
+        // ACTIVATION
+        // ==========================================
+        const SECRET_CODE = "300864";
+        function checkActivation() {
+            const isActivated = localStorage.getItem('asrs_activated');
+            if (!isActivated) { document.getElementById('activation-screen').classList.remove('hidden'); document.getElementById('activation-screen').classList.add('flex'); }
+        }
+        document.getElementById('activationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const code = document.getElementById('activationCode').value;
+            if (code === SECRET_CODE) {
+                localStorage.setItem('asrs_activated', 'true');
+                document.getElementById('activation-screen').classList.add('hidden');
+                document.getElementById('activation-screen').classList.remove('flex');
+                document.getElementById('activationError').classList.add('hidden');
+                document.getElementById('activationCode').value = '';
+                showToast('System unlocked successfully', 'success');
+            } else {
+                document.getElementById('activationError').classList.remove('hidden');
+                document.getElementById('activationCode').value = '';
+                showToast('Incorrect activation code', 'error');
+            }
+        });
+        function lockSystem() {
+            localStorage.removeItem('asrs_activated');
+            document.getElementById('activation-screen').classList.remove('hidden');
+            document.getElementById('activation-screen').classList.add('flex');
+            showSection('dashboard');
+            showToast('System locked', 'info');
+        }
+
+        // ==========================================
+        // DATABASE (v5 with parentNotifications)
+        // ==========================================
+        const db = new Dexie("ASRS_Database");
+        db.version(5).stores({
+            students: '++id, name, grade, section, lrn',
+            records: '++id, date, studentId, category, subCategory, details',
+            parentNotifications: '++id, studentId, date, guardianName, violation, action, letterContent',
+            attendance: '++id, date, studentId, status',
+            settings: 'id',
+            backupHistory: '++id, timestamp, type'
+        });
+        db.version(6).stores({
+            students: '++id, name, grade, section, lrn',
+            records: '++id, date, studentId, category, subCategory, details, referredTo, caseStatus, confidential',
+            parentNotifications: '++id, studentId, date, guardianName, violation, action, letterContent',
+            attendance: '++id, date, studentId, status',
+            settings: 'id',
+            backupHistory: '++id, timestamp, type'
+        });
+        db.version(7).stores({
+            students: '++id, name, grade, section, lrn',
+            records: '++id, date, studentId, category, subCategory, details, referredTo, caseStatus, confidential',
+            parentNotifications: '++id, studentId, date, guardianName, violation, action, letterContent, signed, signedDate, signedPhoto',
+            attendance: '++id, date, studentId, status',
+            settings: 'id',
+            backupHistory: '++id, timestamp, type'
+        });
+
+        // ==========================================
+        // CATEGORIES & SUGGESTIONS
+        // ==========================================
+        const subCategories = {
+            "Academic": ["Missing Assignments","Failing Grades","Needs Tutoring","Active Participation","Excellent Performance"],
+            "Behavior": ["Disruptive in Class","Disrespectful","Bullying","Polite and Respectful","Inattentive","Unauthorized Use/Possession of Mobile Phone or Gadget"],
+            "Attendance": ["Frequent Tardiness","Cutting Classes","Prolonged Absence","Perfect Attendance"],
+            "Guidance": ["Career Counseling","Family/Personal Issue","Emotional Distress","Peer Conflict"],
+            "Positive Observation": ["Helped a Classmate","Leadership Displayed","Honesty/Integrity","Initiative"],
+            "Incident Report": ["Physical Altercation","Property Damage","Theft","Verbal Abuse"],
+            "Learner Rights & Protection (LRP)": ["Bullying (Physical/Verbal/Cyber)","Gender-Based Violence","Child Protection Concern","Confiscated Prohibited Item","Other LRP Concern"]
+        };
+        const suggestedDetails = {
+            "Missing Assignments": ["Student failed to submit the assigned homework. Given an extension.","Reminded the student to submit the missing project by next week.","Parents were notified regarding the missing outputs."],
+            "Failing Grades": ["Discussed academic standing with the student.","Advised to attend remedial classes after school.","Scheduled a parent-teacher conference regarding grades."],
+            "Needs Tutoring": ["Recommended for peer tutoring program.","Provided extra worksheets and learning materials for practice."],
+            "Active Participation": ["Actively participated in class discussions today.","Volunteered to lead the group activity and guided members well."],
+            "Excellent Performance": ["Got a perfect score in the summative test.","Showed outstanding effort and creativity in the performance task."],
+            "Disruptive in Class": ["Talking loudly while the teacher is discussing. Warned verbally.","Constantly standing up and bothering classmates. Changed seat arrangement."],
+            "Disrespectful": ["Answered back disrespectfully. Endorsed to the guidance counselor.","Showed disrespectful behavior. Parents will be called."],
+            "Bullying": ["Observed teasing a classmate. Spoke to both students involved.","Reported for bullying. Sent to the guidance office immediately."],
+            "Polite and Respectful": ["Greeted teachers politely in the corridor.","Displayed highly respectful behavior towards peers during conflict."],
+            "Inattentive": ["Caught sleeping in class. Woke the student up and advised to rest early.","Not paying attention during the lecture. Was reminded to focus."],
+            "Frequent Tardiness": ["Arrived late for the first period. Recorded in attendance.","Habitual tardiness observed. Issued a warning slip to parents."],
+            "Cutting Classes": ["Caught skipping the afternoon session. Referred to the Discipline Officer.","Reported absent by the subject teacher but present in the morning."],
+            "Prolonged Absence": ["Absent for 3 consecutive days without an excuse letter.","Advised for home visitation due to prolonged unexplained absences."],
+            "Perfect Attendance": ["Maintained perfect attendance for the whole month. Commended in class."],
+            "Career Counseling": ["Discussed college courses and career paths.","Provided a career assessment test to evaluate interests."],
+            "Family/Personal Issue": ["Student shared personal family problems affecting studies.","Referred to the guidance counselor for emotional support."],
+            "Emotional Distress": ["Seen crying in the classroom. Comforted and sent to the clinic/guidance.","Showing signs of anxiety during exams. Spoke to the student privately."],
+            "Peer Conflict": ["Involved in a misunderstanding with a friend. Mediated the issue.","Had a minor argument with a classmate. Resolved peacefully after talking."],
+            "Helped a Classmate": ["Assisted a struggling classmate with the seatwork.","Helped clean the classroom voluntarily after dismissal."],
+            "Leadership Displayed": ["Effectively led the group during the presentation.","Showed great initiative in organizing the class project."],
+            "Honesty/Integrity": ["Found and returned a lost item/money to the office.","Admitted to a mistake and apologized honestly."],
+            "Initiative": ["Volunteered to clean the board without being asked.","Took the initiative to distribute and collect learning materials."],
+            "Physical Altercation": ["Involved in a fistfight. Brought to the principal's office.","Pushed a classmate during recess. Parents called for a meeting."],
+            "Property Damage": ["Accidentally broke school property. Advised to replace/repair.","Vandalized the school desk. Required to clean it up."],
+            "Theft": ["Caught taking a classmate's belonging without permission.","Reported for a missing item. Under investigation by the adviser."],
+            "Verbal Abuse": ["Used foul language inside the classroom. Reprimanded.","Pinura ang kaklase. Issued a stern warning and spoke to parents."],
+            "Unauthorized Use/Possession of Mobile Phone or Gadget": ["Caught using a mobile phone during class hours in violation of DepEd Order No. 006, s. 2026. Device was confiscated and logged; to be released to parent/guardian.","Phone rang/was used during instructional time. Verbally reminded of the no-gadget policy and issued a warning slip.","Gadget was confiscated for repeated violation of the classroom's no-phone policy. Parent notified for pickup."],
+            "Bullying (Physical/Verbal/Cyber)": ["Reported incident of bullying involving the student. Both parties were interviewed separately and referred to the Guidance Office per DO 006, s. 2026.","Observed repeated teasing/harassment of a classmate. Endorsed to the Child Protection Committee for formal handling."],
+            "Gender-Based Violence": ["Reported concern involving gender-based violence. Handled with utmost confidentiality and immediately endorsed to the Child Protection Committee/Guidance Office per DO 006, s. 2026.","Student disclosed an incident requiring protection response. Referred to appropriate authority; parent/guardian to be coordinated with discretion."],
+            "Child Protection Concern": ["Observed signs warranting a child protection concern. Endorsed confidentially to the Guidance Counselor/Child Protection Committee for appropriate action.","Concern raised regarding learner's safety and welfare. Documented and referred following DO 006, s. 2026 protocol."],
+            "Confiscated Prohibited Item": ["A prohibited item was confiscated from the student during a routine check. Logged and turned over to the school head.","Item confiscated per school security protocol under DO 006, s. 2026. Parent/guardian informed."],
+            "Other LRP Concern": ["Concern related to learner rights and protection was observed and documented for appropriate action and referral."]
+        };
+        function updateSubCategories() {
+            const cat = document.getElementById('recordCategory').value;
+            const sub = document.getElementById('recordSubCategory');
+            sub.innerHTML = '<option value="" disabled selected>Select Sub-Category</option>';
+            document.getElementById('recordDetails').value = '';
+            document.getElementById('detailsSuggestions').classList.add('hidden');
+            document.getElementById('detailsSuggestionsList').innerHTML = '';
+            if (subCategories[cat]) {
+                subCategories[cat].forEach(item => {
+                    const opt = document.createElement('option');
+                    opt.value = item;
+                    opt.text = item;
+                    sub.appendChild(opt);
+                });
+            }
+        }
+        function updateSuggestions() {
+            const subCat = document.getElementById('recordSubCategory').value;
+            document.getElementById('recordDetails').value = '';
+            const box = document.getElementById('detailsSuggestions');
+            const list = document.getElementById('detailsSuggestionsList');
+            list.innerHTML = '';
+            if (subCat && suggestedDetails[subCat] && suggestedDetails[subCat].length) {
+                suggestedDetails[subCat].forEach(text => {
+                    const chip = document.createElement('button');
+                    chip.type = 'button';
+                    chip.className = 'text-left text-xs bg-blue-950/50 hover:bg-yellow-500/20 hover:border-yellow-400 border border-white/20 text-gray-200 hover:text-yellow-300 rounded-lg px-3 py-2 transition max-w-full';
+                    chip.textContent = text;
+                    chip.onclick = () => {
+                        document.getElementById('recordDetails').value = text;
+                        list.querySelectorAll('button').forEach(b => b.classList.remove('bg-yellow-500/20','border-yellow-400','text-yellow-300'));
+                        chip.classList.add('bg-yellow-500/20','border-yellow-400','text-yellow-300');
+                    };
+                    list.appendChild(chip);
+                });
+                box.classList.remove('hidden');
+            } else {
+                box.classList.add('hidden');
+            }
+        }
+
+        async function initDatabase() {
+            checkActivation();
+            updateDashboard();
+            loadStudentsToDropdown();
+            loadStudentsToReportSelect();
+            loadStudentsToCards();
+            loadParentReportStudents();
+            loadRecordsStudentList();
+            loadSettings();
+        }
+        initDatabase();
+
+        function showSection(sectionName) {
+            document.querySelectorAll('.content-section').forEach(el => { el.classList.add('hidden'); el.classList.remove('block'); });
+            const target = document.getElementById('section-' + sectionName);
+            if(target) { target.classList.remove('hidden'); target.classList.add('block'); }
+            document.querySelectorAll('.nav-link').forEach(el => {
+                el.classList.toggle('active', el.dataset.nav === sectionName);
+            });
+            const titleMap = { 'dashboard':'Dashboard', 'students':'Student Management', 'records':'Anecdotal Records', 'reports':'Reports', 'backup':'Backup & Restore', 'settings':'System Settings' };
+            document.getElementById('page-title').innerText = titleMap[sectionName] || 'System';
+            if (sectionName === 'backup') loadBackupHistory();
+            if (sectionName === 'reports') { loadStudentsToReportSelect(); loadParentReportStudents(); }
+            if (sectionName === 'dashboard') updateDashboard();
+            if (sectionName === 'records') { loadRecordsStudentList(); }
+        }
+        function getBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = error => reject(error);
+            });
+        }
+
+        // ==========================================
+        // STUDENT MANAGEMENT
+        // ==========================================
+        document.getElementById('studentForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const editId = document.getElementById('editStudentId').value;
+            const name = document.getElementById('studentName').value;
+            const lrn = document.getElementById('studentLRN').value.trim();
+            if (lrn && !/^\d{12}$/.test(lrn)) {
+                showToast('LRN must be exactly 12 digits', 'error');
+                return;
+            }
+            const gender = document.getElementById('studentGender').value;
+            const grade = document.getElementById('studentGrade').value;
+            const section = document.getElementById('studentSection').value;
+            const photoInput = document.getElementById('studentPhoto');
+            let photoData = null;
+            if (photoInput.files && photoInput.files[0]) photoData = await getBase64(photoInput.files[0]);
+            if (editId) {
+                const updateData = { name, lrn, gender, grade, section };
+                if (photoData !== null) updateData.photo = photoData;
+                await db.students.update(parseInt(editId), updateData);
+                showToast('Student updated successfully', 'success');
+                if (isPanelOpen) toggleAddStudent();
+            } else {
+                await db.students.add({ name, lrn, gender, grade, section, photo: photoData });
+                document.getElementById('studentForm').reset();
+                showToast('Student added successfully', 'success');
+                if (isPanelOpen) toggleAddStudent();
+            }
+            updateDashboard();
+            loadStudentsToDropdown();
+            loadStudentsToCards();
+            loadParentReportStudents();
+            loadRecordsStudentList();
+        });
+        async function editStudent(id) {
+            const student = await db.students.get(id);
+            if(student) openEditModal(student);
+        }
+        function getInitials(name) {
+            const parts = name.split(/[,\s]+/);
+            return (parts.length >= 2 ? parts[0][0] + parts[1][0] : parts[0].substring(0,2)).toUpperCase();
+        }
+
+        // ==========================================
+        // LOAD STUDENTS TO CARDS
+        // ==========================================
+        async function loadStudentsToCards() {
+            const allStudentsRaw = await db.students.toArray();
+            const container = document.getElementById('studentsCardContainer');
+            const gradeFilterSelect = document.getElementById('masterlistGradeFilter');
+            const filterSelect = document.getElementById('masterlistSectionFilter');
+
+            const gradeFilter = gradeFilterSelect.value;
+            let allStudents = gradeFilter ? allStudentsRaw.filter(s => s.grade === gradeFilter) : allStudentsRaw;
+
+            const currentFilter = filterSelect.value;
+            const sections = [...new Set(allStudents.map(s => s.section).filter(Boolean))].sort();
+            filterSelect.innerHTML = '<option value="">All Sections</option>' + sections.map(sec => `<option value="${sec}">${sec}</option>`).join('');
+            if (sections.includes(currentFilter)) filterSelect.value = currentFilter;
+
+            const activeFilter = filterSelect.value;
+            let students = activeFilter ? allStudents.filter(s => s.section === activeFilter) : allStudents;
+            const searchTerm = (document.getElementById('masterlistSearchInput').value || '').trim().toLowerCase();
+            if (searchTerm) {
+                students = students.filter(s => (s.name || '').toLowerCase().includes(searchTerm) || (s.lrn || '').toLowerCase().includes(searchTerm));
+            }
+            document.getElementById('student-count-text').innerText = `${students.length} students`;
+            container.innerHTML = '';
+            if (students.length === 0) { container.innerHTML = `<p class="text-gray-400 italic text-sm">No students found.</p>`; return; }
+
+            const groups = {};
+            students.forEach(s => {
+                const key = `${s.grade} - ${s.section}`;
+                if (!groups[key]) groups[key] = [];
+                groups[key].push(s);
+            });
+            const sortedKeys = Object.keys(groups).sort();
+
+            for (const groupKey of sortedKeys) {
+                const groupStudents = groups[groupKey].sort((a, b) => a.name.localeCompare(b.name));
+                let groupHTML = `<div><div class="flex items-center gap-2 mb-3"><span class="bg-blue-600/40 text-blue-200 text-xs font-bold px-3 py-1 rounded-full border border-blue-400/30">${groupKey}</span><span class="text-gray-400 text-xs">${groupStudents.length} student(s)</span></div><div class="grid grid-cols-1 md:grid-cols-2 gap-4">`;
+
+                for (const student of groupStudents) {
+                    const recordCount = await db.records.where('studentId').equals(student.id).count();
+                    const parentNotifCount = await db.parentNotifications.where('studentId').equals(student.id).count();
+                    const initials = getInitials(student.name);
+                    let avatarHTML = student.photo 
+                        ? `<img src="${student.photo}" alt="Profile" class="w-[100px] h-[100px] rounded-full object-cover shadow-inner border-2 border-white/20 flex-shrink-0">`
+                        : `<div class="w-[100px] h-[100px] rounded-full ${student.gender === 'Female' ? 'bg-pink-600' : 'bg-blue-600'} flex items-center justify-center text-white font-bold text-4xl shadow-inner flex-shrink-0">${initials}</div>`;
+
+                    groupHTML += `
+                        <div class="bg-white/10 backdrop-blur-lg border border-white/20 p-5 rounded-2xl shadow-lg flex flex-col hover:bg-white/15 transition-all relative">
+                            <div class="absolute top-3 right-3 flex gap-1">
+                                <button onclick="openParentModalForStudent(${student.id})" title="Parent Letter" class="text-gray-300 hover:text-blue-400 transition-colors text-sm bg-white/5 hover:bg-white/10 rounded-full p-2 border border-white/10 hover:border-blue-400/30">
+                                    <i class="fa-solid fa-file-signature"></i>
+                                </button>
+                                <button onclick="printStudentRecord(${student.id})" title="Print Record" class="text-gray-300 hover:text-yellow-400 transition-colors text-sm bg-white/5 hover:bg-white/10 rounded-full p-2 border border-white/10 hover:border-yellow-400/30">
+                                    <i class="fa-solid fa-print"></i>
+                                </button>
+                            </div>
+                            <div class="flex items-center space-x-5 mb-4">
+                                ${avatarHTML}
+                                <div>
+                                    <h4 class="text-2xl font-bold text-white leading-tight">${student.name}</h4>
+                                    <p class="text-xs text-gray-400 font-mono">LRN: ${student.lrn || 'Not set'}</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-y-2 gap-x-4 mb-4">
+                                <div class="text-gray-400 text-sm">Grade: <span class="text-gray-100 block text-base font-semibold">${student.grade}</span></div>
+                                <div class="text-gray-400 text-sm">Section: <span class="text-gray-100 block text-base font-semibold">${student.section}</span></div>
+                                <div class="text-gray-400 text-sm">Gender: <span class="text-gray-100 block text-base font-semibold">${student.gender || 'N/A'}</span></div>
+                                <div class="text-gray-400 text-sm">Records: <span class="text-yellow-400 font-bold block text-base">${recordCount}</span></div>
+                                <div class="text-gray-400 text-sm col-span-2">Parent Notifications: <span class="text-blue-400 font-bold block text-base">${parentNotifCount}</span></div>
+                            </div>
+                            <div class="flex items-center space-x-2 mt-auto">
+                                <button onclick="goToRecord(${student.id})" class="flex-1 bg-yellow-500 hover:bg-yellow-600 text-blue-950 py-2.5 rounded-lg text-sm font-bold transition shadow-md">
+                                    + Record & History
+                                </button>
+                                <button onclick="editStudent(${student.id})" title="Edit Student" class="p-2.5 text-gray-300 hover:text-blue-400 transition bg-white/5 rounded-lg border border-white/10"><i class="fa-solid fa-pen"></i></button>
+                                <button onclick="deleteStudent(${student.id})" title="Delete Student" class="p-2.5 text-gray-300 hover:text-red-400 transition bg-white/5 rounded-lg border border-white/10"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>
+                    `;
+                }
+                groupHTML += `</div></div>`;
+                container.innerHTML += groupHTML;
+            }
+        }
+
+        // ==========================================
+        // PRINT STUDENT RECORD
+        // ==========================================
+        async function printStudentRecord(studentId) {
+            const parsedId = parseInt(studentId);
+            const student = await db.students.get(parsedId);
+            if (!student) { showToast('Student not found', 'error'); return; }
+            const records = await db.records.where('studentId').equals(parsedId).sortBy('date');
+            const info = await getSchoolInfo();
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            drawStudentReportPage(doc, student, records, info);
+            
+            doc.autoPrint();
+            window.open(doc.output('bloburl'), '_blank');
+            showToast(`Printing record for ${student.name}`, 'info');
+        }
+
+        // ==========================================
+        // PARENT NOTIFICATION FUNCTIONS
+        // ==========================================
+        async function loadParentReportStudents() {
+            const students = await db.students.toArray();
+            const select = document.getElementById('parentReportStudent');
+            const current = select.value;
+            select.innerHTML = '<option value="" disabled selected>-- Select Student --</option>';
+            students.forEach(student => {
+                const opt = document.createElement('option');
+                opt.value = student.id;
+                opt.text = `${student.name} (${student.grade} - ${student.section})`;
+                select.appendChild(opt);
+            });
+            if (current) select.value = current;
+        }
+
+        function openParentModal() {
+            const studentId = document.getElementById('parentReportStudent').value;
+            if (!studentId) { showToast('Please select a student first', 'error'); return; }
+            openParentModalForStudent(parseInt(studentId));
+        }
+
+        async function openParentModalForStudent(studentId) {
+            const student = await db.students.get(studentId);
+            if (!student) { showToast('Student not found', 'error'); return; }
+            
+            document.getElementById('parentStudentId').value = studentId;
+            document.getElementById('parentStudentName').value = `${student.name} (${student.grade} - ${student.section})`;
+            document.getElementById('parentGuardianName').value = '';
+            document.getElementById('parentViolation').value = '';
+            document.getElementById('parentLetterContent').value = '';
+            document.getElementById('parentAction').value = '';
+            document.getElementById('parentSuggestions').innerHTML = '<span class="text-gray-400 text-xs">Select a violation above for suggestions</span>';
+            
+            document.getElementById('parentModal').classList.add('active');
+        }
+
+        function closeParentModal() {
+            document.getElementById('parentModal').classList.remove('active');
+        }
+        document.getElementById('parentModal').addEventListener('click', function(e) {
+            if (e.target === this) closeParentModal();
+        });
+
+        const parentSuggestionsMap = {
+            "Failing Grades": [
+                "We would like to schedule a parent-teacher conference to discuss the academic performance of your child. Please come to school on [DATE] at [TIME].",
+                "Your child's grades have been consistently below the passing mark. We kindly request your presence for a meeting to create an intervention plan.",
+                "We need your signature to acknowledge that you have been informed of your child's academic standing and the interventions being provided."
+            ],
+            "Frequent Absences": [
+                "Your child has been frequently absent from school. We would like to meet with you to discuss the reason and find a solution.",
+                "We request a parent conference to address the attendance concerns of your child. Please visit the school at your earliest convenience.",
+                "Please sign this letter to acknowledge that you have been notified of your child's absences and the school's attendance policy."
+            ],
+            "Disruptive Behavior": [
+                "Your child has been exhibiting disruptive behavior in class. We would like to discuss this matter with you personally.",
+                "We request a meeting to address the behavioral concerns and to develop strategies to help your child focus better.",
+                "Please acknowledge this letter by signing below. We will be scheduling a conference to discuss the situation further."
+            ],
+            "Disrespectful Conduct": [
+                "Your child has shown disrespectful conduct towards teachers and classmates. We kindly request your presence for a conference.",
+                "We need to discuss the disrespectful behavior observed. Please come to school to help us address this concern.",
+                "Please sign this parent acknowledgment form. A meeting will be scheduled to discuss the student's conduct."
+            ],
+            "Bullying": [
+                "Your child has been reported to be involved in bullying incidents. We request your presence for an urgent meeting.",
+                "This is a serious concern that requires immediate attention. Please come to school to discuss the matter with the guidance counselor.",
+                "Please acknowledge that you have been informed of the bullying allegations. A conference will be scheduled to address this."
+            ],
+            "Cutting Classes": [
+                "Your child has been reported to be cutting classes. We would like to meet with you to discuss this matter.",
+                "Please come to school to discuss the issue of your child skipping classes. Your cooperation is highly appreciated.",
+                "Kindly sign this letter to confirm that you have been notified of your child's cutting classes. A meeting will follow."
+            ],
+            "Academic Dishonesty": [
+                "Your child has been involved in an academic dishonesty incident. We need to discuss this with you personally.",
+                "We request a parent conference to address the academic integrity violation. Please come to school as soon as possible.",
+                "Please sign this acknowledgment form to confirm that you have been informed of the incident and the school's policy."
+            ],
+            "Property Damage": [
+                "Your child has damaged school property. We would like to meet with you to discuss the matter and the corresponding actions.",
+                "Please come to school to discuss the property damage incident involving your child.",
+                "Kindly sign this letter to acknowledge that you have been informed. A conference will be scheduled to resolve this matter."
+            ],
+            "Physical Altercation": [
+                "Your child has been involved in a physical altercation. We request your immediate presence for a conference.",
+                "We need to discuss the physical altercation incident involving your child. Please come to school.",
+                "Please sign this acknowledgment form. A meeting will be scheduled to address the situation."
+            ],
+            "Theft": [
+                "Your child has been involved in a theft incident. This is a serious matter that requires your presence.",
+                "We request a conference to discuss the theft incident. Please come to school at your earliest convenience.",
+                "Kindly sign this letter to confirm that you have been informed. A parent-teacher conference will be held."
+            ],
+            "Verbal Abuse": [
+                "Your child has been reported for verbal abuse towards classmates. We would like to meet with you to address this.",
+                "We request a parent conference to discuss the verbal abuse concern involving your child.",
+                "Please sign this acknowledgment form. A meeting will be scheduled to discuss the matter."
+            ],
+            "Unauthorized Use of Mobile Phone/Gadget": [
+                "Your child was caught using a mobile phone/gadget during instructional hours, in violation of DepEd Order No. 006, s. 2026. The device has been confiscated and logged.",
+                "We would like to remind you of the school's policy prohibiting portable electronic devices during class hours per DO 006, s. 2026. Kindly claim the confiscated item at the office.",
+                "Please sign this acknowledgment to confirm you have been informed of this violation and the school's gadget policy."
+            ],
+            "Bullying/LRP Concern": [
+                "This letter concerns a matter related to your child's rights and protection as a learner (DepEd Order No. 006, s. 2026). We request your presence for a confidential conference with the Guidance Office.",
+                "A concern involving your child has been endorsed to the Guidance Office/Child Protection Committee. Please coordinate with the school at your earliest convenience.",
+                "Please sign this acknowledgment to confirm you have been informed. This matter will be handled with confidentiality in accordance with school policy."
+            ],
+            "Other Concern": [
+                "We would like to discuss a concern regarding your child's behavior and performance in school. Please come for a conference.",
+                "We kindly request your presence to discuss a matter concerning your child's well-being and academic progress.",
+                "Please sign this letter to acknowledge that you have been notified. A parent conference will be scheduled."
+            ]
+        };
+
+        function updateParentSuggestions() {
+            const violation = document.getElementById('parentViolation').value;
+            const container = document.getElementById('parentSuggestions');
+            
+            if (violation && parentSuggestionsMap[violation]) {
+                const suggestions = parentSuggestionsMap[violation];
+                container.innerHTML = suggestions.map((s, i) => 
+                    `<span class="suggestion-badge" onclick="applyParentSuggestion(${i})">${s.substring(0, 60)}${s.length > 60 ? '...' : ''}</span>`
+                ).join('');
+                container.dataset.suggestions = JSON.stringify(suggestions);
+            } else {
+                container.innerHTML = '<span class="text-gray-400 text-xs">Select a violation above for suggestions</span>';
+                container.dataset.suggestions = '[]';
+            }
+        }
+
+        function applyParentSuggestion(index) {
+            const container = document.getElementById('parentSuggestions');
+            const suggestions = JSON.parse(container.dataset.suggestions || '[]');
+            if (suggestions[index]) {
+                document.getElementById('parentLetterContent').value = suggestions[index];
+            }
+        }
+
+        // Generate Parent Letter PDF with history save
+        document.getElementById('parentForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const studentId = parseInt(document.getElementById('parentStudentId').value);
+            const guardianName = document.getElementById('parentGuardianName').value.trim();
+            const violation = document.getElementById('parentViolation').value;
+            const letterContent = document.getElementById('parentLetterContent').value.trim();
+            const action = document.getElementById('parentAction').value;
+            
+            if (!studentId || !guardianName || !letterContent || !action) {
+                showToast('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            const student = await db.students.get(studentId);
+            if (!student) { showToast('Student not found', 'error'); return; }
+            
+            const info = await getSchoolInfo();
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // Draw header
+            drawParentLetterHeader(doc, info);
+            
+            // Letter body
+            const today = new Date().toLocaleDateString('en-PH', { year: 'numeric', month: 'long', day: 'numeric' });
+            doc.setFontSize(11);
+            doc.setTextColor(0, 0, 0);
+            doc.setFont("helvetica", "normal");
+            
+            doc.text(`${today}`, 14, 50);
+            
+            doc.setFont("helvetica", "bold");
+            doc.text(`${guardianName}`, 14, 58);
+            doc.setFont("helvetica", "normal");
+            doc.text(`Parent/Guardian of ${student.name}`, 14, 63);
+            doc.text(`${student.grade} - ${student.section}`, 14, 68);
+            
+            doc.setFont("helvetica", "bold");
+            const violationLabel = violation === 'Other Concern' ? 'Other Concern' : violation;
+            doc.text(`RE: ${violationLabel}`, 14, 76);
+            
+            doc.setFont("helvetica", "normal");
+            doc.text("Dear Parent/Guardian,", 14, 84);
+            
+            const lines = doc.splitTextToSize(letterContent, 170);
+            doc.text(lines, 14, 92);
+            
+            let actionText = '';
+            if (action === 'conference') {
+                actionText = 'We would like to schedule a parent conference to discuss this matter further. Please contact the school office to set an appointment.';
+            } else if (action === 'acknowledgment') {
+                actionText = 'Kindly sign the acknowledgment section below to confirm that you have received and understood this notification.';
+            } else if (action === 'both') {
+                actionText = 'We would like to schedule a parent conference to discuss this matter further. Please sign the acknowledgment section below and contact the school office to set an appointment.';
+            }
+            
+            const actionLines = doc.splitTextToSize(actionText, 170);
+            doc.text(actionLines, 14, 92 + lines.length * 6 + 6);
+            
+            const yStart = 92 + lines.length * 6 + 18;
+            
+            // Signatures
+            doc.setFont("helvetica", "bold");
+            doc.text("Prepared by:", 14, yStart + 12);
+            doc.setFont("helvetica", "normal");
+            doc.text(`${info.adviserName || '_____________________'}`, 14, yStart + 20);
+            doc.text("Class Adviser", 14, yStart + 25);
+            
+            doc.setFont("helvetica", "bold");
+            doc.text("Noted by:", 120, yStart + 12);
+            doc.setFont("helvetica", "normal");
+            doc.text(`${info.principalName || '_____________________'}`, 120, yStart + 20);
+            doc.text("School Principal", 120, yStart + 25);
+            
+            // PARENT/GUARDIAN ACKNOWLEDGMENT - Fixed layout
+            const ackY = yStart + 45;
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(12);
+            doc.text("PARENT/GUARDIAN ACKNOWLEDGMENT", 105, ackY, { align: 'center' });
+            
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(10);
+            doc.text("I, the undersigned parent/guardian, acknowledge that I have received and understood the", 105, ackY + 10, { align: 'center' });
+            doc.text("contents of this letter. I understand the concern regarding my child and will", 105, ackY + 16, { align: 'center' });
+            doc.text("cooperate with the school in addressing the matter.", 105, ackY + 22, { align: 'center' });
+            
+            // Signature lines - Left and Right
+            const sigY = ackY + 38;
+            doc.setFontSize(11);
+            
+            // Left: Parent Signature
+            doc.setDrawColor(0, 0, 0);
+            doc.line(25, sigY, 95, sigY);
+            doc.setFont("helvetica", "bold");
+            doc.text(guardianName.toUpperCase(), 60, sigY + 8, { align: 'center' });
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(9);
+            doc.text("Parent/Guardian Signature", 60, sigY + 14, { align: 'center' });
+            
+            // Right: Date
+            doc.setDrawColor(0, 0, 0);
+            doc.line(120, sigY, 185, sigY);
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(11);
+            doc.text(today, 152, sigY + 8, { align: 'center' });
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(9);
+            doc.text("Date", 152, sigY + 14, { align: 'center' });
+            
+            // Output
+            doc.autoPrint();
+            window.open(doc.output('bloburl'), '_blank');
+            
+            // ===== SAVE TO PARENT NOTIFICATIONS HISTORY =====
+            await db.parentNotifications.add({
+                studentId: studentId,
+                date: new Date().toISOString().split('T')[0],
+                guardianName: guardianName,
+                violation: violation,
+                action: action,
+                letterContent: letterContent,
+                signed: false,
+                signedDate: null,
+                signedPhoto: null
+            });
+            
+            showToast(`Parent letter generated for ${student.name} and saved to history`, 'success');
+            closeParentModal();
+            updateDashboard();
+            loadRecordsStudentList();
+            loadStudentsToCards();
+        });
+
+        // ==========================================
+        // PARENT LETTER HEADER
+        // ==========================================
+        function drawParentLetterHeader(doc, info) {
+            if (info.depedLogo) { try { doc.addImage(info.depedLogo, 'PNG', 15, 10, 22, 22); } catch(e){} }
+            if (info.schoolLogo) { try { doc.addImage(info.schoolLogo, 'PNG', 173, 10, 22, 22); } catch(e){} }
+            
+            doc.setFontSize(9);
+            doc.setTextColor(0, 0, 0);
+            doc.setFont("helvetica", "bold");
+            doc.text("Republic of the Philippines", 105, 14, { align: "center" });
+            doc.text("Department of Education", 105, 19, { align: "center" });
+            doc.text(info.region || "REGION III-CENTRAL LUZON", 105, 24, { align: "center" });
+            doc.text(`SCHOOLS DIVISION OF ${(info.division || "NUEVA ECIJA").toUpperCase()}`, 105, 29, { align: "center" });
+            
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(12);
+            doc.text(info.schoolName || "MAHARLIKA NATIONAL HIGH SCHOOL", 105, 37, { align: "center" });
+            
+            doc.setFontSize(9);
+            doc.setFont("helvetica", "normal");
+            doc.text(`School Year: ${info.schoolYear || "2026-2027"}`, 105, 43, { align: "center" });
+            
+            doc.setDrawColor(0, 0, 0);
+            doc.line(14, 46, 196, 46);
+        }
+
+        // ==========================================
+        // STUDENT REPORT HEADER
+        // ==========================================
+        function drawStudentReportPage(doc, student, records, info) {
+            if (info.depedLogo) { try { doc.addImage(info.depedLogo, 'PNG', 15, 10, 22, 22); } catch(e){} }
+            if (info.schoolLogo) { try { doc.addImage(info.schoolLogo, 'PNG', 173, 10, 22, 22); } catch(e){} }
+            
+            doc.setFontSize(9);
+            doc.setTextColor(0, 0, 0);
+            doc.setFont("helvetica", "bold");
+            doc.text("Republic of the Philippines", 105, 14, { align: "center" });
+            doc.text("Department of Education", 105, 19, { align: "center" });
+            doc.text(info.region || "REGION III-CENTRAL LUZON", 105, 24, { align: "center" });
+            doc.text(`SCHOOLS DIVISION OF ${(info.division || "NUEVA ECIJA").toUpperCase()}`, 105, 29, { align: "center" });
+            
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(12);
+            doc.text(info.schoolName || "MAHARLIKA NATIONAL HIGH SCHOOL", 105, 37, { align: "center" });
+            
+            doc.setFontSize(9);
+            doc.setFont("helvetica", "normal");
+            doc.text(`School Year: ${info.schoolYear || "2026-2027"}`, 105, 43, { align: "center" });
+            
+            doc.setDrawColor(0, 0, 0);
+            doc.line(14, 46, 196, 46);
+            
+            doc.setFontSize(14);
+            doc.setTextColor(30, 58, 138);
+            doc.setFont("helvetica", "bold");
+            doc.text("Student Anecdotal Record", 105, 55, { align: "center" });
+            
+            doc.setFontSize(11);
+            doc.setTextColor(0, 0, 0);
+            doc.setFont("helvetica", "normal");
+            doc.text(`Name: ${student.name}`, 14, 65);
+            doc.text(`LRN: ${student.lrn || 'N/A'}`, 120, 65);
+            doc.text(`Gender: ${student.gender || 'N/A'}`, 14, 71);
+            doc.text(`Grade & Section: ${student.grade} - ${student.section}`, 120, 71);
+            
+            const confidentialCount = records.filter(r => r.confidential).length;
+            const visibleRecords = records.filter(r => !r.confidential);
+            let afterTableY = 85;
+            if (visibleRecords.length === 0) {
+                doc.setFont("helvetica", "italic");
+                doc.text("No anecdotal records found for this student.", 14, 85);
+                afterTableY = 95;
+            } else {
+                const tableData = visibleRecords.map(r => [r.date, `${r.category}\n(${r.subCategory})${r.referredTo ? '\nReferred: '+r.referredTo : ''}`, r.details]);
+                doc.autoTable({
+                    startY: 80,
+                    head: [['Date', 'Category & Issue', 'Observation / Action Taken']],
+                    body: tableData,
+                    theme: 'grid',
+                    headStyles: { fillColor: [30, 58, 138] },
+                    styles: { fontSize: 10, cellPadding: 3 }
+                });
+                afterTableY = doc.lastAutoTable.finalY + 20;
+            }
+            if (confidentialCount > 0) {
+                doc.setFontSize(8);
+                doc.setFont("helvetica", "italic");
+                doc.setTextColor(150, 0, 0);
+                doc.text(`Note: ${confidentialCount} confidential LRP record(s) withheld from this printout. View in system (Guidance Office access only).`, 14, afterTableY - 12);
+                doc.setTextColor(0, 0, 0);
+                doc.setFontSize(10);
+            }
+            
+            if (afterTableY > 265) afterTableY = 265;
+            doc.setFontSize(10);
+            doc.setTextColor(0, 0, 0);
+            doc.setFont("helvetica", "normal");
+            doc.text("Prepared by:", 14, afterTableY);
+            doc.text(`${info.adviserName || '_____________________'}`, 14, afterTableY + 12);
+            doc.text("Class Adviser", 14, afterTableY + 17);
+            
+            doc.text("Noted by:", 120, afterTableY);
+            doc.text(`${info.principalName || '_____________________'}`, 120, afterTableY + 12);
+            doc.text("School Principal", 120, afterTableY + 17);
+        }
+
+        // ==========================================
+        // RECORDS STUDENT LIST WITH FILTERS
+        // ==========================================
+        async function loadRecordsStudentList() {
+            const gradeFilter = document.getElementById('recordsGradeFilter').value;
+            const sectionFilter = document.getElementById('recordsSectionFilter').value;
+            
+            let students = await db.students.toArray();
+            
+            // Filter by grade
+            if (gradeFilter) {
+                students = students.filter(s => s.grade === gradeFilter);
+            }
+            
+            // Update section filter options
+            const sectionSelect = document.getElementById('recordsSectionFilter');
+            const allSections = [...new Set(students.map(s => s.section).filter(Boolean))].sort();
+            const currentSection = sectionSelect.value;
+            sectionSelect.innerHTML = '<option value="">All Sections</option>' + 
+                allSections.map(sec => `<option value="${sec}">${sec}</option>`).join('');
+            if (allSections.includes(currentSection)) sectionSelect.value = currentSection;
+            
+            // Filter by section
+            if (sectionFilter) {
+                students = students.filter(s => s.section === sectionFilter);
+            }
+            
+            // Sort students
+            students.sort((a, b) => a.name.localeCompare(b.name));
+            
+            // Update count
+            document.getElementById('records-student-count').innerText = students.length;
+            
+            const container = document.getElementById('recordsStudentList');
+            if (students.length === 0) {
+                container.innerHTML = `<p class="text-gray-400 text-sm italic">No students found</p>`;
+                return;
+            }
+            
+            let currentSelected = parseInt(document.getElementById('recordStudentId').value) || 0;
+            
+            container.innerHTML = (await Promise.all(students.map(async s => {
+                const isActive = s.id === currentSelected ? 'active' : '';
+                const recordCount = await db.records.where('studentId').equals(s.id).count();
+                return `
+                    <div class="student-list-item ${isActive}" data-student-id="${s.id}" onclick="selectRecordStudent(${s.id})">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="font-medium text-sm text-white">${s.name}</div>
+                                <div class="text-xs text-gray-400">${s.grade} - ${s.section}</div>
+                            </div>
+                            <span class="badge text-gray-300">${recordCount}</span>
+                        </div>
+                    </div>
+                `;
+            }))).join('');
+        }
+
+        async function selectRecordStudent(studentId) {
+            document.getElementById('recordStudentId').value = studentId;
+            
+            // Highlight selected (reliable data-attribute match, not fragile onclick string matching)
+            document.querySelectorAll('.student-list-item').forEach(el => {
+                el.classList.toggle('active', parseInt(el.dataset.studentId) === studentId);
+            });
+            
+            // Load student history (both tabs, so switching tabs afterward shows fresh data instantly)
+            await loadStudentHistory(studentId);
+            await loadParentNotifications(studentId);
+            
+            // Set date
+            document.getElementById('recordDate').valueAsDate = new Date();
+        }
+
+        // ==========================================
+        // RECORD HISTORY FUNCTIONS
+        // ==========================================
+        let currentTab = 'anecdotal';
+
+        function switchRecordTab(tab) {
+            currentTab = tab;
+            document.getElementById('tab-anecdotal').classList.toggle('hidden', tab !== 'anecdotal');
+            document.getElementById('tab-parent').classList.toggle('hidden', tab !== 'parent');
+            
+            document.getElementById('tab-anecdotal-btn').className = tab === 'anecdotal' 
+                ? 'text-sm font-bold text-yellow-400 px-3 py-1 border-b-2 border-yellow-400 transition'
+                : 'text-sm font-bold text-gray-400 hover:text-yellow-400 px-3 py-1 border-b-2 border-transparent transition';
+            document.getElementById('tab-parent-btn').className = tab === 'parent'
+                ? 'text-sm font-bold text-yellow-400 px-3 py-1 border-b-2 border-yellow-400 transition'
+                : 'text-sm font-bold text-gray-400 hover:text-yellow-400 px-3 py-1 border-b-2 border-transparent transition';
+            
+            const studentId = parseInt(document.getElementById('recordStudentId').value);
+            if (studentId) {
+                if (tab === 'anecdotal') loadStudentHistory(studentId);
+                else loadParentNotifications(studentId);
+            }
+        }
+
+        async function loadStudentHistory(studentId) {
+            if (!studentId) return;
+            const records = await db.records.where('studentId').equals(studentId).reverse().sortBy('date');
+            const tbody = document.getElementById('historyTableBody');
+            tbody.innerHTML = '';
+            if (records.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-gray-400 text-sm italic">No records found.</td></tr>`;
+                return;
+            }
+            records.forEach(r => {
+                const confBadge = r.confidential ? `<span class="inline-flex items-center gap-1 bg-red-500/20 text-red-300 text-[9px] font-bold px-1.5 py-0.5 rounded-full mt-1" title="Confidential LRP record"><i class="fa-solid fa-lock"></i> Confidential</span>` : '';
+                const referralBadge = r.referredTo ? `<span class="inline-block bg-blue-500/20 text-blue-300 text-[9px] font-bold px-1.5 py-0.5 rounded-full mt-1 ml-1">→ ${r.referredTo}${r.caseStatus ? ' ('+r.caseStatus+')' : ''}</span>` : '';
+                tbody.innerHTML += `
+                    <tr class="border-b border-white/5 hover:bg-white/10 transition-colors">
+                        <td class="p-2 text-gray-200 text-xs align-top whitespace-nowrap">${r.date}</td>
+                        <td class="p-2 align-top">
+                            <span class="block text-white font-bold text-xs">${r.category}</span>
+                            <span class="block text-yellow-400 text-[10px]">${r.subCategory || ''}</span>
+                            <div>${confBadge}${referralBadge}</div>
+                        </td>
+                        <td class="p-2 text-gray-300 text-xs align-top">${r.details}</td>
+                        <td class="p-2 text-center align-top">
+                            <button onclick="deleteRecord(${r.id}, ${studentId})" class="text-red-400 hover:text-red-500 transition-colors text-xs"><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        async function loadParentNotifications(studentId) {
+            if (!studentId) return;
+            const notifs = await db.parentNotifications.where('studentId').equals(studentId).reverse().sortBy('date');
+            const tbody = document.getElementById('parentNotifTableBody');
+            const countBadge = document.getElementById('parent-notif-count');
+            
+            if (notifs.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-gray-400 text-sm italic">No parent notifications for this student</td></tr>`;
+                countBadge.classList.add('hidden');
+                return;
+            }
+            
+            countBadge.innerText = notifs.length;
+            countBadge.classList.remove('hidden');
+            
+            const actionLabels = {
+                'conference': '📅 Conference',
+                'acknowledgment': '📝 Acknowledgment',
+                'both': '📅📝 Both'
+            };
+            
+            tbody.innerHTML = notifs.map(n => {
+                const statusHTML = n.signed
+                    ? `<span class="inline-flex items-center gap-1 bg-green-500/20 text-green-300 text-[10px] font-bold px-2 py-1 rounded-full"><i class="fa-solid fa-circle-check"></i> Signed${n.signedDate ? ' ('+n.signedDate+')' : ''}</span>${n.signedPhoto ? `<button onclick="viewSignedPhoto(${n.id})" title="View uploaded proof" class="ml-1 text-blue-300 hover:text-blue-400 text-xs"><i class="fa-solid fa-image"></i></button>` : ''}`
+                    : `<span class="inline-flex items-center gap-1 bg-yellow-500/20 text-yellow-300 text-[10px] font-bold px-2 py-1 rounded-full"><i class="fa-solid fa-hourglass-half"></i> Pending</span>`;
+                return `
+                <tr class="border-b border-white/5 hover:bg-white/10 transition-colors">
+                    <td class="p-2 text-gray-200 text-xs whitespace-nowrap">${n.date}</td>
+                    <td class="p-2 text-gray-200 text-xs">${n.guardianName}</td>
+                    <td class="p-2 text-gray-200 text-xs">${n.violation}</td>
+                    <td class="p-2 text-gray-200 text-xs">${actionLabels[n.action] || n.action}</td>
+                    <td class="p-2 text-xs whitespace-nowrap">${statusHTML}</td>
+                    <td class="p-2 text-center whitespace-nowrap">
+                        ${!n.signed ? `<button type="button" onclick="markNotifSigned(${n.id}, ${studentId})" title="Mark as Signed" class="text-green-400 hover:text-green-500 transition-colors text-xs mr-2"><i class="fa-solid fa-signature"></i></button>` : ''}
+                        <button type="button" onclick="triggerSignedPhotoUpload(${n.id}, ${studentId})" title="Upload photo of signed paper" class="text-blue-400 hover:text-blue-500 transition-colors text-xs mr-2"><i class="fa-solid fa-camera"></i></button>
+                        <button type="button" onclick="deleteParentNotif(${n.id}, ${studentId})" title="Delete" class="text-red-400 hover:text-red-500 transition-colors text-xs"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>
+            `;}).join('');
+        }
+
+        // ==========================================
+        // PARENT ACKNOWLEDGMENT: MARK SIGNED / UPLOAD PROOF
+        // ==========================================
+        async function markNotifSigned(notifId, studentId) {
+            try {
+                await db.parentNotifications.update(notifId, { signed: true, signedDate: new Date().toISOString().split('T')[0] });
+                showToast('Marked as signed/acknowledged', 'success');
+                await loadParentNotifications(studentId);
+                updateDashboard();
+            } catch (err) {
+                showToast('Failed to update: ' + err.message, 'error');
+            }
+        }
+
+        function triggerSignedPhotoUpload(notifId, studentId) {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.capture = 'environment';
+            input.onchange = async function() {
+                if (this.files && this.files[0]) {
+                    try {
+                        const photoData = await getBase64(this.files[0]);
+                        await db.parentNotifications.update(notifId, {
+                            signedPhoto: photoData,
+                            signed: true,
+                            signedDate: new Date().toISOString().split('T')[0]
+                        });
+                        showToast('Signed copy uploaded and marked as acknowledged', 'success');
+                        await loadParentNotifications(studentId);
+                        updateDashboard();
+                    } catch (err) {
+                        showToast('Failed to upload: ' + err.message, 'error');
+                    }
+                }
+            };
+            input.click();
+        }
+
+        async function viewSignedPhoto(notifId) {
+            const notif = await db.parentNotifications.get(notifId);
+            if (!notif || !notif.signedPhoto) { showToast('No photo uploaded for this record', 'error'); return; }
+            const w = window.open('');
+            w.document.write(`<title>Signed Copy - ${notif.guardianName}</title><body style="margin:0;background:#111;display:flex;align-items:center;justify-content:center;min-height:100vh;"><img src="${notif.signedPhoto}" style="max-width:100%;max-height:100vh;object-fit:contain;"/></body>`);
+        }
+
+        // ==========================================
+        // RECORD FORM SUBMIT
+        // ==========================================
+        document.getElementById('recordForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const studentId = parseInt(document.getElementById('recordStudentId').value);
+            
+            if(!studentId) {
+                showToast('Please select a student first', 'error');
+                return;
+            }
+
+            const newRecord = {
+                date: document.getElementById('recordDate').value,
+                studentId: studentId,
+                category: document.getElementById('recordCategory').value,
+                subCategory: document.getElementById('recordSubCategory').value,
+                details: document.getElementById('recordDetails').value,
+                referredTo: document.getElementById('recordReferredTo').value,
+                caseStatus: document.getElementById('recordCaseStatus').value,
+                confidential: document.getElementById('recordConfidential').checked
+            };
+            
+            await db.records.add(newRecord);
+            
+            document.getElementById('recordCategory').value = '';
+            document.getElementById('recordSubCategory').innerHTML = '<option value="" disabled selected>Select Category First</option>';
+            document.getElementById('recordDetails').value = '';
+            document.getElementById('recordReferredTo').value = '';
+            document.getElementById('recordCaseStatus').value = '';
+            document.getElementById('recordConfidential').checked = false;
+            document.getElementById('detailsSuggestions').classList.add('hidden');
+            document.getElementById('detailsSuggestionsList').innerHTML = '';
+            
+            await loadStudentHistory(studentId);
+            updateDashboard();
+            loadStudentsToCards();
+            loadRecordsStudentList();
+            showToast('Record saved', 'success');
+        });
+
+        // ==========================================
+        // DELETE FUNCTIONS
+        // ==========================================
+        async function deleteRecord(recordId, studentId) {
+            if(confirm("Delete this record?")) {
+                await db.records.delete(recordId);
+                await loadStudentHistory(studentId);
+                updateDashboard();
+                loadStudentsToCards();
+                loadRecordsStudentList();
+                showToast('Record deleted', 'info');
+            }
+        }
+
+        async function deleteParentNotif(notifId, studentId) {
+            if(confirm("Delete this parent notification?")) {
+                await db.parentNotifications.delete(notifId);
+                await loadParentNotifications(studentId);
+                updateDashboard();
+                loadStudentsToCards();
+                loadRecordsStudentList();
+                showToast('Parent notification deleted', 'info');
+            }
+        }
+
+        async function deleteStudent(id) {
+            const student = await db.students.get(id);
+            if (!confirm(`Are you sure you want to delete ${student?.name || 'this student'}? This will also delete all records and parent notifications.`)) return;
+            await db.records.where('studentId').equals(id).delete();
+            await db.parentNotifications.where('studentId').equals(id).delete();
+            await db.students.delete(id);
+            showToast('Student deleted', 'info');
+            updateDashboard();
+            loadStudentsToDropdown();
+            loadStudentsToCards();
+            loadParentReportStudents();
+            loadRecordsStudentList();
+        }
+
+        function goToRecord(studentId) {
+            showSection('records');
+            setTimeout(() => {
+                selectRecordStudent(studentId);
+            }, 100);
+        }
+
+        // ==========================================
+        // IMPORT STUDENTS
+        // ==========================================
+        function downloadImportTemplate() {
+            const wsRizal = XLSX.utils.json_to_sheet([{ LRN:'136527100123', Name:'Dela Cruz, Juan', Gender:'Male', Grade:'Grade 7', Section:'Rizal' }, { LRN:'136527100124', Name:'Santos, Maria', Gender:'Female', Grade:'Grade 7', Section:'Rizal' }]);
+            const wsBonifacio = XLSX.utils.json_to_sheet([{ LRN:'136527100125', Name:'Reyes, Pedro', Gender:'Male', Grade:'Grade 7', Section:'Bonifacio' }]);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, wsRizal, "Rizal");
+            XLSX.utils.book_append_sheet(wb, wsBonifacio, "Bonifacio");
+            XLSX.writeFile(wb, "ASRS_Student_Import_Template.xlsx");
+            showToast('Template downloaded', 'success');
+        }
+        function normalizeGrade(val, fallback) {
+            if (!val) return fallback;
+            const str = String(val).trim();
+            if (/^grade\s*\d+$/i.test(str)) return str.replace(/\s+/g,' ').replace(/^grade/i,'Grade');
+            if (/^\d+$/.test(str)) return `Grade ${str}`;
+            return str;
+        }
+        function normalizeGender(val) {
+            if (!val) return 'Male';
+            const str = String(val).trim().toLowerCase();
+            if (str.startsWith('f')) return 'Female';
+            if (str.startsWith('m')) return 'Male';
+            return 'Male';
+        }
+        function findField(row, ...aliases) {
+            const keys = Object.keys(row);
+            for (const alias of aliases) {
+                const match = keys.find(k => k.trim().toLowerCase() === alias.toLowerCase());
+                if (match && String(row[match]).trim() !== '') return String(row[match]).trim();
+            }
+            return '';
+        }
+        async function importStudentsExcel() {
+            const fileInput = document.getElementById('importExcelInput');
+            const summaryEl = document.getElementById('importSummary');
+            if (!fileInput.files || !fileInput.files[0]) { showToast('Please select an Excel file', 'error'); return; }
+            const defaultGrade = 'Grade 7';
+            try {
+                const buffer = await fileInput.files[0].arrayBuffer();
+                const workbook = XLSX.read(buffer, { type: 'array' });
+                const existingStudents = await db.students.toArray();
+                const existingLRNs = new Set(existingStudents.filter(s => s.lrn).map(s => s.lrn));
+                const toInsert = [];
+                let skipped = 0;
+                const sectionCounts = {};
+                workbook.SheetNames.forEach(sheetName => {
+                    const sheet = workbook.Sheets[sheetName];
+                    const rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
+                    rows.forEach(row => {
+                        const name = findField(row, 'Name', 'Full Name', 'Student Name');
+                        if (!name) { skipped++; return; }
+                        const lrn = findField(row, 'LRN', 'Learner Reference Number');
+                        if (lrn && existingLRNs.has(lrn)) { skipped++; return; }
+                        const gender = normalizeGender(findField(row, 'Gender', 'Sex'));
+                        const gradeRaw = findField(row, 'Grade', 'Grade Level');
+                        const grade = normalizeGrade(gradeRaw, defaultGrade);
+                        const sectionField = findField(row, 'Section', 'Section/Class', 'Class');
+                        const section = sectionField || sheetName;
+                        toInsert.push({ name, lrn, gender, grade, section, photo: null });
+                        if (lrn) existingLRNs.add(lrn);
+                        sectionCounts[section] = (sectionCounts[section] || 0) + 1;
+                    });
+                });
+                if (toInsert.length === 0) { showToast('No students to import', 'error'); return; }
+                await db.students.bulkAdd(toInsert);
+                const sectionSummary = Object.entries(sectionCounts).map(([sec, count]) => `${sec} (${count})`).join(', ');
+                summaryEl.classList.remove('hidden');
+                summaryEl.innerHTML = `<span class="text-green-400 font-bold">${toInsert.length} students imported</span> across: ${sectionSummary}.${skipped > 0 ? ` <span class="text-yellow-400">${skipped} row(s) skipped</span>.` : ''}`;
+                fileInput.value = '';
+                showToast(`${toInsert.length} students imported`, 'success');
+                updateDashboard();
+                loadStudentsToDropdown();
+                loadStudentsToReportSelect();
+                loadStudentsToCards();
+                loadParentReportStudents();
+                loadRecordsStudentList();
+            } catch (err) { showToast('Error reading file', 'error'); }
+        }
+
+        // ==========================================
+        // STUDENT DROPDOWNS
+        // ==========================================
+        async function loadStudentsToDropdown() {
+            const select = document.getElementById('mainRecordStudent');
+            if (!select) return;
+            const students = await db.students.toArray();
+            select.innerHTML = '<option value="" disabled selected>-- Select Student --</option>';
+            students.forEach(student => {
+                const option = document.createElement('option');
+                option.value = student.id;
+                option.text = `${student.name} (${student.grade} - ${student.section})`;
+                select.appendChild(option);
+            });
+        }
+        async function loadStudentsToReportSelect() {
+            const students = await db.students.toArray();
+            const select = document.getElementById('reportStudentSelect');
+            const current = select.value;
+            select.innerHTML = '<option value="" disabled selected>-- Select Student --</option>';
+            students.forEach(student => {
+                const option = document.createElement('option');
+                option.value = student.id;
+                option.text = `${student.name} (${student.grade} - ${student.section})`;
+                select.appendChild(option);
+            });
+            if (current) select.value = current;
+        }
+
+        // ==========================================
+        // PDF REPORTING
+        // ==========================================
+        async function getSchoolInfo() {
+            const s = (await db.settings.get(1)) || {};
+            return {
+                schoolName: s.schoolName || "Maharlika National High School",
+                division: s.division || "Nueva Ecija",
+                region: s.region || "Region III",
+                adviserName: s.adviserName || "",
+                principalName: s.principalName || "",
+                schoolYear: s.schoolYear || "2026-2027",
+                depedLogo: s.depedLogo || null,
+                schoolLogo: s.schoolLogo || null
+            };
+        }
+
+        async function buildStudentPDF(studentId) {
+            const parsedId = parseInt(studentId);
+            const student = await db.students.get(parsedId);
+            const records = await db.records.where('studentId').equals(parsedId).sortBy('date');
+            const info = await getSchoolInfo();
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            drawStudentReportPage(doc, student, records, info);
+            return { doc, student };
+        }
+        async function reportSingleStudent(mode) {
+            const studentId = document.getElementById('reportStudentSelect').value;
+            if (!studentId) { showToast('Please select a student', 'error'); return; }
+            const { doc, student } = await buildStudentPDF(studentId);
+            outputPDF(doc, `${student.name}_Anecdotal_Record.pdf`, mode);
+        }
+        async function triggerPrint() {
+            const recStudentId = document.getElementById('recordStudentId').value;
+            if (!recStudentId) {
+                showToast('Please select a student', 'error');
+                return;
+            }
+            const { doc, student } = await buildStudentPDF(recStudentId);
+            outputPDF(doc, `${student.name}_Anecdotal_Record.pdf`, 'download');
+        }
+        function outputPDF(doc, filename, mode) {
+            if (mode === 'download') { doc.save(filename); showToast('PDF downloaded', 'success'); } 
+            else if (mode === 'preview') { window.open(doc.output('bloburl'), '_blank'); showToast('PDF preview opened', 'info'); } 
+            else if (mode === 'print') { doc.autoPrint(); window.open(doc.output('bloburl'), '_blank'); showToast('PDF sent to printer', 'info'); }
+        }
+        async function reportByGradeSection() {
+            const grade = document.getElementById('reportGradeSelect').value;
+            const section = document.getElementById('reportSectionInput').value.trim().toLowerCase();
+            let students = await db.students.toArray();
+            if (grade) students = students.filter(s => s.grade === grade);
+            if (section) students = students.filter(s => (s.section || '').toLowerCase() === section);
+            if (students.length === 0) { showToast('No students found', 'error'); return; }
+            await buildCombinedPDF(students, `Anecdotal_Records_${grade || 'AllGrades'}${section ? '_' + section : ''}.pdf`);
+        }
+        async function printAllStudents() {
+            const students = await db.students.toArray();
+            if (students.length === 0) { showToast('No students recorded', 'error'); return; }
+            await buildCombinedPDF(students, `Anecdotal_Records_All_Students.pdf`);
+        }
+        async function buildCombinedPDF(students, filename) {
+            const info = await getSchoolInfo();
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            for (let i = 0; i < students.length; i++) {
+                const student = students[i];
+                const records = await db.records.where('studentId').equals(student.id).sortBy('date');
+                if (i > 0) doc.addPage();
+                drawStudentReportPage(doc, student, records, info);
+            }
+            doc.save(filename);
+            showToast('Combined PDF downloaded', 'success');
+        }
+
+        // ==========================================
+        // SETTINGS & THEMES
+        // ==========================================
+        function removeLogo(inputId, previewId) {
+            const input = document.getElementById(inputId);
+            const preview = document.getElementById(previewId);
+            input.value = '';
+            preview.src = '';
+            preview.classList.add('hidden');
+            showToast('Logo removed. Save settings to apply changes.', 'info');
+        }
+
+        const THEMES = {
+            'royal-iris': { accent:'58,12,163', bg:'from-[#1E1033] via-[#3A0CA3] to-[#1E1033]', isDark:true, textColor:'#FFFFFF', textSecondary:'#C8C8D0', cardBg:'rgba(255,255,255,0.08)', cardBorder:'rgba(255,255,255,0.15)', inputBg:'rgba(58,12,163,0.4)', inputBorder:'rgba(255,255,255,0.15)', labelColor:'#D0D0E0' },
+            'champagne': { accent:'106,78,59', bg:'from-[#F8E7C9] via-[#F0DDC0] to-[#E8D5B8]', isDark:false, textColor:'#2D1B0E', textSecondary:'#5A3D2A', cardBg:'rgba(255,248,240,0.75)', cardBorder:'rgba(180,160,140,0.3)', inputBg:'rgba(255,248,240,0.85)', inputBorder:'rgba(180,160,140,0.3)', labelColor:'#3D2B1E' },
+            'time-space': { accent:'86,255,46', bg:'from-[#23262F] via-[#1A1D24] to-[#13151B]', isDark:true, textColor:'#FFFFFF', textSecondary:'#B0B8C0', cardBg:'rgba(255,255,255,0.06)', cardBorder:'rgba(255,255,255,0.12)', inputBg:'rgba(35,38,47,0.6)', inputBorder:'rgba(255,255,255,0.12)', labelColor:'#D0D8E0' },
+            'nocturne': { accent:'255,70,150', bg:'from-[#1E1033] via-[#2D1645] to-[#1E1033]', isDark:true, textColor:'#FFFFFF', textSecondary:'#D8C0D0', cardBg:'rgba(255,255,255,0.07)', cardBorder:'rgba(255,255,255,0.12)', inputBg:'rgba(30,16,51,0.6)', inputBorder:'rgba(255,255,255,0.12)', labelColor:'#E0D0E0' },
+            'ultraviolet': { accent:'106,0,244', bg:'from-[#1A0033] via-[#3A007A] to-[#1A0033]', isDark:true, textColor:'#FFFFFF', textSecondary:'#D8D0F0', cardBg:'rgba(255,255,255,0.07)', cardBorder:'rgba(255,255,255,0.12)', inputBg:'rgba(26,0,51,0.6)', inputBorder:'rgba(255,255,255,0.12)', labelColor:'#E0D8F0' },
+            'porcelain': { accent:'0,87,255', bg:'from-[#F8F7F4] via-[#EEEDEA] to-[#E5E4E1]', isDark:false, textColor:'#1A1A2E', textSecondary:'#5A5A70', cardBg:'rgba(255,255,255,0.8)', cardBorder:'rgba(200,200,200,0.4)', inputBg:'rgba(255,255,255,0.9)', inputBorder:'rgba(200,200,200,0.4)', labelColor:'#3A3A50' },
+            'navy-gold': { accent:'250,204,21', bg:'from-slate-900 via-blue-950 to-blue-900', isDark:true, textColor:'#FFFFFF', textSecondary:'#C8C8D0', cardBg:'rgba(255,255,255,0.08)', cardBorder:'rgba(255,255,255,0.15)', inputBg:'rgba(30,58,138,0.5)', inputBorder:'rgba(255,255,255,0.15)', labelColor:'#D0D0E0' },
+            'forest': { accent:'134,239,172', bg:'from-emerald-950 via-green-950 to-emerald-950', isDark:true, textColor:'#FFFFFF', textSecondary:'#C8E0C8', cardBg:'rgba(255,255,255,0.06)', cardBorder:'rgba(255,255,255,0.12)', inputBg:'rgba(30,58,138,0.5)', inputBorder:'rgba(255,255,255,0.12)', labelColor:'#D0E8D0' },
+            'maroon': { accent:'252,165,165', bg:'from-rose-950 via-red-950 to-rose-950', isDark:true, textColor:'#FFFFFF', textSecondary:'#E0C8C8', cardBg:'rgba(255,255,255,0.06)', cardBorder:'rgba(255,255,255,0.12)', inputBg:'rgba(30,58,138,0.5)', inputBorder:'rgba(255,255,255,0.12)', labelColor:'#E8D0D0' }
+        };
+        function applyTheme(themeKey) {
+            const t = THEMES[themeKey] || THEMES['navy-gold'];
+            const body = document.body;
+            body.className = body.className.replace(/bg-gradient-to-br\s+from-\S+\s+via-\S+\s+to-\S+/, '');
+            body.className += ` bg-gradient-to-br ${t.bg} text-white font-sans overflow-hidden`;
+            body.style.color = t.textColor;
+            const mainContent = document.getElementById('main-content');
+            if (mainContent) mainContent.style.color = t.textColor;
+            document.querySelectorAll('.text-white, .text-gray-100, .text-gray-200, .text-gray-300, .text-gray-400').forEach(el => {
+                if (el.classList.contains('text-yellow-400') || el.classList.contains('text-yellow-500') || el.classList.contains('text-yellow-600') || el.classList.contains('text-blue-400') || el.classList.contains('text-green-400') || el.classList.contains('text-red-400')) return;
+                if (el.classList.contains('text-white') || el.classList.contains('text-gray-100')) el.style.color = t.textColor;
+                else if (el.classList.contains('text-gray-200') || el.classList.contains('text-gray-300')) el.style.color = t.textSecondary;
+                else if (el.classList.contains('text-gray-400')) el.style.color = t.textSecondary;
+            });
+            document.querySelectorAll('.text-gray-200, .text-gray-300, .text-gray-400').forEach(el => {
+                if (el.closest('button') || el.closest('a')) return;
+                if (el.classList.contains('text-gray-200')) el.style.color = t.labelColor || t.textSecondary;
+            });
+            document.querySelectorAll('.bg-white\\/10, .bg-white\\/5, .bg-white\\/20').forEach(el => {
+                el.style.backgroundColor = t.cardBg;
+                el.style.borderColor = t.cardBorder;
+            });
+            document.querySelectorAll('input, select, textarea').forEach(el => {
+                if (el.closest('.file')) return;
+                el.style.backgroundColor = t.inputBg;
+                el.style.borderColor = t.inputBorder;
+                el.style.color = t.textColor;
+                if (el.tagName === 'SELECT') el.style.color = t.textColor;
+            });
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar) { sidebar.style.backgroundColor = t.isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)'; sidebar.style.borderColor = t.cardBorder; }
+            const header = document.getElementById('main-header');
+            if (header) { header.style.backgroundColor = t.isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)'; header.style.borderColor = t.cardBorder; }
+            document.querySelectorAll('.text-yellow-400, .text-yellow-500, .text-yellow-600').forEach(el => el.style.color = `rgb(${t.accent})`);
+            localStorage.setItem('asrs_theme', themeKey);
+        }
+        function previewTheme(themeKey) { applyTheme(themeKey); }
+        async function loadSettings() {
+            const settings = await db.settings.get(1);
+            const savedTheme = localStorage.getItem('asrs_theme');
+            let themeToApply = 'navy-gold';
+            if (savedTheme) themeToApply = savedTheme;
+            else if (settings && settings.theme) themeToApply = settings.theme;
+            if (settings) {
+                if (settings.depedLogo) { const imgD = document.getElementById('previewDeped'); imgD.src = settings.depedLogo; imgD.classList.remove('hidden'); }
+                if (settings.schoolLogo) { const imgS = document.getElementById('previewSchool'); imgS.src = settings.schoolLogo; imgS.classList.remove('hidden'); }
+                document.getElementById('setSchoolName').value = settings.schoolName || '';
+                document.getElementById('setDivision').value = settings.division || '';
+                document.getElementById('setRegion').value = settings.region || '';
+                document.getElementById('setAdviserName').value = settings.adviserName || '';
+                document.getElementById('setPrincipalName').value = settings.principalName || '';
+                document.getElementById('setSchoolYear').value = settings.schoolYear || '';
+                document.getElementById('setTheme').value = themeToApply;
+                updateSidebarSchoolInfo(settings);
+            }
+            applyTheme(themeToApply);
+        }
+        function updateSidebarSchoolInfo(settings) {
+            const nameEl = document.getElementById('sidebarSchoolName');
+            const yearEl = document.getElementById('sidebarSchoolYear');
+            if (nameEl) nameEl.textContent = (settings.schoolName && settings.schoolName.trim()) ? settings.schoolName.trim().toUpperCase() : 'SCHOOL NAME';
+            if (yearEl) yearEl.textContent = (settings.schoolYear && settings.schoolYear.trim()) ? `SY ${settings.schoolYear.trim()}` : 'SY 2026-2027';
+        }
+        document.getElementById('settingsForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const depedInput = document.getElementById('depedLogoInput');
+            const schoolInput = document.getElementById('schoolLogoInput');
+            let settings = (await db.settings.get(1)) || { id: 1 };
+            if (depedInput.files && depedInput.files[0]) settings.depedLogo = await getBase64(depedInput.files[0]);
+            if (schoolInput.files && schoolInput.files[0]) settings.schoolLogo = await getBase64(schoolInput.files[0]);
+            settings.schoolName = document.getElementById('setSchoolName').value.trim();
+            settings.division = document.getElementById('setDivision').value.trim();
+            settings.region = document.getElementById('setRegion').value.trim();
+            settings.adviserName = document.getElementById('setAdviserName').value.trim();
+            settings.principalName = document.getElementById('setPrincipalName').value.trim();
+            settings.schoolYear = document.getElementById('setSchoolYear').value.trim();
+            settings.theme = document.getElementById('setTheme').value;
+            await db.settings.put(settings);
+            localStorage.setItem('asrs_theme', settings.theme);
+            depedInput.value = '';
+            schoolInput.value = '';
+            updateSidebarSchoolInfo(settings);
+            showToast('✅ Settings saved successfully! Theme applied.', 'success');
+            applyTheme(settings.theme);
+        });
+
+        // ==========================================
+        // BACKUP & RESTORE
+        // ==========================================
+        async function backupDatabase() {
+            const students = await db.students.toArray();
+            const records = await db.records.toArray();
+            const parentNotifications = await db.parentNotifications.toArray();
+            const attendance = await db.attendance.toArray();
+            const settings = await db.settings.toArray();
+            const backupPayload = { app:"ASRS", version:5, exportedAt:new Date().toISOString(), data:{ students, records, parentNotifications, attendance, settings } };
+            const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type:'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const stamp = new Date().toISOString().slice(0,19).replace(/[:T]/g, '-');
+            a.href = url;
+            a.download = `ASRS_Backup_${stamp}.json`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            await db.backupHistory.add({ timestamp:new Date().toISOString(), type:'Manual Backup', studentCount:students.length, recordCount:records.length });
+            let settingsRow = (await db.settings.get(1)) || { id:1 };
+            settingsRow.lastBackup = new Date().toISOString();
+            await db.settings.put(settingsRow);
+            showToast('Backup complete', 'success');
+            loadBackupHistory();
+            updateDashboard();
+        }
+        async function restoreDatabase() {
+            const fileInput = document.getElementById('restoreFileInput');
+            if (!fileInput.files || !fileInput.files[0]) { showToast('Please select a backup file', 'error'); return; }
+            if (!confirm("This will REPLACE all current data. Are you sure?")) return;
+            try {
+                const text = await fileInput.files[0].text();
+                const parsed = JSON.parse(text);
+                const data = parsed.data || parsed;
+                await db.transaction('rw', db.students, db.records, db.parentNotifications, db.attendance, db.settings, async () => {
+                    if (data.students) { await db.students.clear(); await db.students.bulkAdd(data.students); }
+                    if (data.records) { await db.records.clear(); await db.records.bulkAdd(data.records); }
+                    if (data.parentNotifications) { await db.parentNotifications.clear(); await db.parentNotifications.bulkAdd(data.parentNotifications); }
+                    if (data.attendance) { await db.attendance.clear(); await db.attendance.bulkAdd(data.attendance); }
+                    if (data.settings) { await db.settings.clear(); await db.settings.bulkAdd(data.settings); }
+                });
+                await db.backupHistory.add({ timestamp:new Date().toISOString(), type:'Restore', studentCount:(data.students || []).length, recordCount:(data.records || []).length });
+                showToast('Database restored', 'success');
+                fileInput.value = '';
+                loadSettings();
+                loadStudentsToDropdown();
+                loadStudentsToCards();
+                loadParentReportStudents();
+                loadRecordsStudentList();
+                loadBackupHistory();
+                updateDashboard();
+            } catch (err) { showToast('Failed to restore', 'error'); }
+        }
+        async function loadBackupHistory() {
+            const history = await db.backupHistory.orderBy('timestamp').reverse().limit(20).toArray();
+            const tbody = document.getElementById('backupHistoryBody');
+            if (history.length === 0) { tbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-gray-400 italic bg-white/5">No backups yet.</td></tr>`; return; }
+            tbody.innerHTML = history.map(h => `
+                <tr class="border-b border-white/5 hover:bg-white/10 transition-colors">
+                    <td class="p-3 text-gray-200 text-sm">${new Date(h.timestamp).toLocaleString()}</td>
+                    <td class="p-3 text-sm"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${h.type === 'Restore' ? 'bg-red-500/20 text-red-300' : 'bg-green-500/20 text-green-300'}">${h.type}</span></td>
+                    <td class="p-3 text-gray-300 text-sm">${h.studentCount}</td>
+                    <td class="p-3 text-gray-300 text-sm">${h.recordCount}</td>
+                </tr>
+            `).join('');
+        }
+        function csvEscape(val) {
+            if (val === null || val === undefined) return '';
+            const str = String(val).replace(/"/g, '""');
+            return /[",\n]/.test(str) ? `"${str}"` : str;
+        }
+        async function exportStudentsCSV() {
+            const students = await db.students.toArray();
+            if (students.length === 0) { showToast('No students to export', 'error'); return; }
+            const headers = ['LRN','Name','Gender','Grade','Section'];
+            const rows = students.map(s => [s.lrn || '', s.name, s.gender || '', s.grade, s.section]);
+            const csv = [headers, ...rows].map(r => r.map(csvEscape).join(',')).join('\n');
+            const blob = new Blob([csv], { type:'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ASRS_Students_${new Date().toISOString().slice(0,10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast('CSV exported', 'success');
+        }
+        async function exportRecordsJSON() {
+            const records = await db.records.toArray();
+            const students = await db.students.toArray();
+            const studentMap = Object.fromEntries(students.map(s => [s.id, s.name]));
+            const exportData = records.map(r => ({ date:r.date, studentName:studentMap[r.studentId] || 'Unknown', category:r.category, subCategory:r.subCategory, details:r.details }));
+            const blob = new Blob([JSON.stringify(exportData, null, 2)], { type:'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ASRS_Records_${new Date().toISOString().slice(0,10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast('Records JSON exported', 'success');
+        }
+
+        async function exportRecordsExcel() {
+            const records = await db.records.toArray();
+            if (records.length === 0) { showToast('No records to export', 'error'); return; }
+            const students = await db.students.toArray();
+            const studentMap = Object.fromEntries(students.map(s => [s.id, s]));
+            const rows = records.map(r => {
+                const s = studentMap[r.studentId] || {};
+                return {
+                    Date: r.date,
+                    'Student Name': s.name || 'Unknown',
+                    LRN: s.lrn || '',
+                    Grade: s.grade || '',
+                    Section: s.section || '',
+                    Category: r.category,
+                    'Sub-Category': r.subCategory || '',
+                    Details: r.details,
+                    'Referred To': r.referredTo || '',
+                    'Case Status': r.caseStatus || '',
+                    Confidential: r.confidential ? 'YES - LRP Sensitive' : ''
+                };
+            });
+            const ws = XLSX.utils.json_to_sheet(rows);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "Anecdotal Log");
+            XLSX.writeFile(wb, `ASRS_Anecdotal_Log_${new Date().toISOString().slice(0,10)}.xlsx`);
+            showToast('Excel log exported', 'success');
+        }
+
+        // ==========================================
+        // DASHBOARD
+        // ==========================================
+        async function updateDashboard() {
+            const studentCount = await db.students.count();
+            const recordCount = await db.records.count();
+            const parentNotifCount = await db.parentNotifications.count();
+            
+            document.getElementById('total-students').innerText = studentCount;
+            document.getElementById('total-records').innerText = recordCount;
+            document.getElementById('total-parent-notifications').innerText = parentNotifCount;
+            
+            const pendingCount = await db.parentNotifications.filter(n => !n.signed).count();
+            document.getElementById('pending-acknowledgment').innerText = pendingCount;
+            
+            const badge = document.getElementById('record-badge');
+            if(recordCount > 0) { badge.innerText = recordCount; badge.classList.remove('hidden'); badge.classList.add('inline-block'); } 
+            else { badge.classList.add('hidden'); }
+            
+            const settings = await db.settings.get(1);
+            const lastBackupEl = document.getElementById('last-backup');
+            const statusBadge = document.getElementById('backup-status-badge');
+            if (settings && settings.lastBackup) {
+                const lastDate = new Date(settings.lastBackup);
+                lastBackupEl.innerText = lastDate.toLocaleDateString();
+                const daysSince = (Date.now() - lastDate.getTime()) / (1000*60*60*24);
+                if (daysSince <= 7) { statusBadge.innerText = 'Backup Up To Date'; statusBadge.className = 'text-xs font-bold px-3 py-1.5 rounded-full border bg-green-500/20 text-green-300 border-green-500/30'; } 
+                else { statusBadge.innerText = `Backup ${Math.floor(daysSince)}d ago`; statusBadge.className = 'text-xs font-bold px-3 py-1.5 rounded-full border bg-yellow-500/20 text-yellow-300 border-yellow-500/30'; }
+            } else { lastBackupEl.innerText = 'Never'; statusBadge.innerText = 'No Backup Yet'; statusBadge.className = 'text-xs font-bold px-3 py-1.5 rounded-full border bg-red-500/20 text-red-300 border-red-500/30'; }
+            
+            const recentRecords = await db.records.orderBy('id').reverse().limit(5).toArray();
+            const activityContainer = document.getElementById('recent-activities');
+            if (recentRecords.length === 0) { activityContainer.innerHTML = `<p class="text-gray-400 text-sm italic">No recent activity yet.</p>`; } 
+            else {
+                const studentsAll = await db.students.toArray();
+                const studentMap = Object.fromEntries(studentsAll.map(s => [s.id, s.name]));
+                activityContainer.innerHTML = recentRecords.map(r => `
+                    <div class="flex items-center justify-between bg-white/5 border border-white/10 rounded-lg px-4 py-2.5">
+                        <div><span class="text-white font-bold text-sm">${studentMap[r.studentId] || 'Unknown Student'}</span><span class="text-gray-400 text-xs ml-2">${r.category} — ${r.subCategory || ''}</span></div>
+                        <span class="text-gray-400 text-xs whitespace-nowrap ml-3">${r.date}</span>
+                    </div>
+                `).join('');
+            }
+        }
+    </script>
+</body>
+</html>
