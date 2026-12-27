@@ -28,7 +28,19 @@
   );
   sections.forEach((s) => spy.observe(s));
 
-  // Animated Gallery Carousel with Thumbnails + Progress Bar
+  // Lazy-load heavy Student Management System preview on button click
+  document.querySelectorAll("[data-toggle-iframe]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const iframe = document.getElementById(btn.dataset.toggleIframe);
+      const wrap = iframe.closest(".app-frame-wrap");
+      const opening = wrap.hidden;
+      wrap.hidden = !opening;
+      if (opening && !iframe.src) iframe.src = iframe.dataset.src;
+      btn.textContent = opening ? "Hide Live Preview" : "Load Live Preview";
+    });
+  });
+
+  // Animated Gallery Carousel (horizontal thumb scroll only — never jumps the page)
   const track = document.getElementById("carTrack");
   const slides = [...track.querySelectorAll(".carousel__slide")];
   const thumbsWrap = document.getElementById("carThumbs");
@@ -40,8 +52,6 @@
   let elapsed = 0;
   let paused = false;
   let ticker = null;
-
-  const pad = (n) => String(n).padStart(2, "0");
 
   slides.forEach((slide, i) => {
     const img = slide.querySelector("img");
@@ -59,7 +69,7 @@
     index = (n + slides.length) % slides.length;
     track.style.transform = `translateX(-${index * 100}%)`;
     thumbs.forEach((t, i) => t.classList.toggle("is-active", i === index));
-    countEl.textContent = `${pad(index + 1)} / ${pad(slides.length)}`;
+    countEl.textContent = `${index + 1} / ${slides.length}`;
     const activeThumb = thumbs[index];
     if (activeThumb) {
       const targetLeft = activeThumb.offsetLeft - (thumbsWrap.clientWidth - activeThumb.clientWidth) / 2;
@@ -91,7 +101,6 @@
   carouselEl.addEventListener("mouseenter", () => (paused = true));
   carouselEl.addEventListener("mouseleave", () => (paused = false));
 
-  // Touch swipe for mobile
   let startX = 0;
   track.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; paused = true; }, { passive: true });
   track.addEventListener("touchend", (e) => {
@@ -142,8 +151,8 @@
     if (e.key === "ArrowRight") showLb(lbIdx + 1);
   });
 
-  // Track CV downloads and contact clicks in Google Analytics
-  document.querySelectorAll('a[download]').forEach((el) => {
+  // Google Analytics event tracking
+  document.querySelectorAll("a[download]").forEach((el) => {
     el.addEventListener("click", () => {
       if (typeof gtag === "function") gtag("event", "cv_download", { file_name: "Rowell-Quibrantos-CV.pdf" });
     });
@@ -151,8 +160,7 @@
   document.querySelectorAll('a[href^="mailto:"], a[href^="https://wa.me/"]').forEach((el) => {
     el.addEventListener("click", () => {
       if (typeof gtag === "function") {
-        const channel = el.href.startsWith("mailto:") ? "email" : "whatsapp";
-        gtag("event", "contact_click", { contact_channel: channel });
+        gtag("event", "contact_click", { contact_channel: el.href.startsWith("mailto:") ? "email" : "whatsapp" });
       }
     });
   });
